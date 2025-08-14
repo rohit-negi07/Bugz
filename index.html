@@ -3,9 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
+    <title>ZeroBuGNotes</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<h1>Amrapali University</h1>
+    <div class="loading-overlay">
+        <div class="loader"></div>
+        <div class="loading-text">Loading ZeroBuGNotes...</div>
+    </div>
+    
+    <div class="animated-bg"></div>
+    <div class="floating-particles" id="particles"></div>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><img src="iconWB.png"></div>
+                    <span>ZeroBuGNotes</span>
+                </div>
+                <div class="search-container">
+                    <div class="search-icon">🔍</div>
+                    <input type="text" class="search-box" placeholder="Search subjects, notes, topics..." id="searchInput">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Your Ultimate BTech Study Hub</h1>
+            <p>Discover comprehensive notes, study materials, and resources for all engineering semesters with zero bugs guaranteed</p>
+        </section>
+
+        <section class="stats-section">
+            <h2>Platform Excellence</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">0+</div>
+                    <div class="stat-label">Subjects Covered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0+</div>
+                    <div class="stat-label">Notes Available</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0+</div>
+                    <div class="stat-label">Students Helped</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0★</div>
+                    <div class="stat-label">User Rating</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="year-grid">
+            <div class="year-card" onclick="showYear('1st')" data-year="1st">
+                <h2>🎓 First Year</h2>
+                <p>Build your engineering foundation with mathematics, physics, chemistry, and core programming concepts</p>
+                <div class="semester-grid">
+                    <button class="semester-btn" onclick="event.stopPropagation(); showSemester('1st', '1')">
+                        Semester 1
+                    </button>
+                    <button class="semester-btn" onclick="event.stopPropagation(); showSemester('1st', '2')">
+                        Semester 2
+                    </button>
+                </div>
+            </div>
+
+            <div class="year-card" onclick="showYear('2nd')" data-year="2nd">
+                <h2>🔬 Second Year</h2>
+                <p>Dive deeper into core engineering principles with advanced mathematics, data structures, and system design</p>
+                <div class="semester-grid">
+                    <button class="semester-btn" onclick="event.stopPropagation(); showSemester('2nd', '3')">
+                        Semester 3
+                    </button>
+                    <button class="semester-btn" onclick="event.stopPropagation(); showSemester('2nd', '4')">
+                        Semester 4
+                    </button>
+                </div>
+            </div>
+
+            <div class="year-card" onclick="showYear('3rd')" data-year="3rd">
+                <h2>⚡ Third Year</h2>
+                <p>Master advanced topics with machine learning, web technologies, and real-world application development</p>
+                <div class="semester-grid">
+                    <button class="semester-btn" onclick="event.stopPropagation(); showSemester('3rd', '5')">
+                        Semester 5
+                    </button>
+                    <button class="semester-btn" onclick="event.stopPropagation(); showSemester('3rd', '6')">
+                        Semester 6
+                    </button>
+                </div>
+            </div>
+
+            <div class="year-card" onclick="showYear('4th')" data-year="4th">
+                <h2>🚀 Final Year</h2>
+                <p>Complete your journey with cutting-edge technologies, major projects, and industry-ready skills</p>
+                <div class="semester-grid">
+                    <button class="semester-btn" onclick="event.stopPropagation(); showSemester('4th', '7')">
+                        Semester 7
+                    </button>
+                    <button class="semester-btn" onclick="event.stopPropagation(); showSemester('4th', '8')">
+                        Semester 8
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="subjects-modal" id="subjectsModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle">Semester Subjects</h2>
+            <div class="subjects-grid" id="subjectsGrid">
+                <!-- Subjects will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 ZeroBuGNotes - Empowering Engineering Excellence</p>
+                <p>Built with passion for students, by students 🚀</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
