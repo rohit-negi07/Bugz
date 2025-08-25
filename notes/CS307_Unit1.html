@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Networks: Complete Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #000;
+            background-color: #fff;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .main-title {
+            text-decoration: underline;
+            font-weight: bold;
+            font-size: 1.4em;
+            margin: 30px 0 20px 0;
+            color: #000;
+        }
+
+        .section-title {
+            text-decoration: underline;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 25px 0 15px 0;
+            color: #000;
+        }
+
+        .subsection-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+            color: #000;
+        }
+
+        .definition {
+            font-weight: bold;
+            display: inline;
+        }
+
+        .content-block {
+            margin: 15px 0;
+            text-align: justify;
+        }
+
+        .goals-list {
+            margin: 10px 0 10px 20px;
+        }
+
+        .goals-list li {
+            margin: 8px 0;
+        }
+
+        .applications-list {
+            margin: 10px 0 10px 20px;
+        }
+
+        .applications-list li {
+            margin: 8px 0;
+        }
+
+        .characteristics-list {
+            margin: 10px 0 10px 20px;
+        }
+
+        .characteristics-list li {
+            margin: 5px 0;
+        }
+
+        .types-section {
+            margin: 15px 0;
+        }
+
+        .type-item {
+            margin: 10px 0 10px 20px;
+        }
+
+        .advantages {
+            margin: 10px 0;
+        }
+
+        .advantages-title {
+            font-weight: bold;
+            color: #000;
+        }
+
+        .disadvantages {
+            margin: 10px 0;
+        }
+
+        .disadvantages-title {
+            font-weight: bold;
+            color: #000;
+        }
+
+        .real-life-example {
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .real-life-title {
+            font-weight: bold;
+            color: #007bff;
+            font-style: normal;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            margin: 5px 0;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        .table th,
+        .table td {
+            border: 1px solid #000;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+
+        .nested-list {
+            margin: 10px 0 10px 40px;
+        }
+
+        .nested-list li {
+            margin: 5px 0;
+        }
+
+        .protocol-list {
+            margin: 10px 0 10px 20px;
+        }
+
+        .protocol-list li {
+            margin: 8px 0;
+        }
+
+        .code-example {
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .highlight {
+            background-color: #ffeb3b;
+            padding: 2px 4px;
+        }
+
+        .important {
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .layer-section {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .layer-title {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .specifications {
+            background-color: #e8f4fd;
+            border-left: 3px solid #2196f3;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .end-marker {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            text-decoration: underline;
+            margin: 40px 0 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            
+            .table {
+                font-size: 0.8em;
+            }
+            
+            .table th,
+            .table td {
+                padding: 5px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="main-title">1. Computer Networks: Explanation, Goals, and Applications</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition:</span> A computer network is a collection of interconnected computing devices (computers, servers, routers, switches, mobile devices) that communicate and share resources through various communication channels and protocols. Networks operate on standardized protocols defining rules for communication, addressing, routing, and error handling.
+    </div>
+
+    <div class="subsection-title">Goals of Computer Networks:</div>
+    <div class="content-block">
+        <span class="definition">Resource Sharing:</span>
+    </div>
+    <div class="content-block">
+        Hardware sharing (printers, servers, storage), software sharing (applications, databases), and data sharing (centralized storage, collaborative editing).
+    </div>
+
+    <ol class="goals-list">
+        <li><strong>Communication:</strong> Real-time communication through email, messaging, video conferencing, VoIP systems enabling global collaboration.</li>
+        <li><strong>Reliability:</strong> Redundancy through alternative paths, automatic failover, distributed storage ensuring continuous service.</li>
+        <li><strong>Scalability:</strong> Easy expansion for growing users/devices, modular design, wireless flexibility.</li>
+    </ol>
+
+    <div class="subsection-title">Applications:</div>
+    <ol class="applications-list">
+        <li><strong>Business:</strong> E-commerce platforms, CRM systems, ERP integration, video conferencing, cloud computing.</li>
+        <li><strong>Social:</strong> Social media, messaging systems, content streaming, online gaming.</li>
+        <li><strong>Educational:</strong> E-learning platforms, research collaboration, digital libraries.</li>
+        <li><strong>Healthcare:</strong> Telemedicine, medical imaging networks, hospital information systems.</li>
+    </ol>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Modern hospital networks demonstrate all goals - doctors access patient records anywhere (resource sharing), specialists consult remotely (communication), backup systems ensure 24/7 availability (reliability), new devices easily integrate (scalability), supporting telemedicine, electronic prescriptions, and real-time monitoring.
+    </div>
+
+    <h1 class="main-title">2. Data Representation Fundamentals</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition:</span> Data representation refers to systematic methods for encoding, storing, and transmitting information between devices, ensuring data integrity, storage efficiency, and cross-platform compatibility.
+    </div>
+
+    <div class="subsection-title">Types of Data:</div>
+    <ol class="types-section">
+        <li class="type-item">
+            <strong>Analog Data:</strong> Continuous signals varying smoothly over time. Mathematical form: <span class="formula">s(t) = A sin(2πft + φ)</span>. Examples: voice, music, temperature readings. Characteristics: natural occurrence, noise susceptible, complex processing.
+        </li>
+        <li class="type-item">
+            <strong>Digital Data:</strong> Discrete binary values (0,1) with finite states. Uses binary system with powers of 2. Examples: text files, programs, databases. Advantages: noise immunity, perfect reproduction, easy processing, efficient storage.
+        </li>
+    </ol>
+
+    <div class="content-block">
+        <strong>Data Hierarchy:</strong> Bit → Nibble (4 bits) → Byte (8 bits) → Word → KB (1024 bytes) → MB → GB. Network PDUs: Application Data → Segments → Packets → Frames → Bits.
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Netflix streaming - analog video → digital conversion → H.264 compression → TCP segmentation → IP routing → Ethernet framing → transmission → reverse process → display.
+    </div>
+
+    <h1 class="main-title">3. Data Flow Types and Directions</h1>
+
+    <div class="content-block">
+        <strong>Simplex Communication:</strong> Unidirectional flow from sender to receiver only. Characteristics: simple implementation, no collision detection, cost-effective, no feedback, 100% single-direction utilization. Applications: TV broadcasting, radio, keyboard input, GPS satellites.
+    </div>
+
+    <div class="content-block">
+        <strong>Half-Duplex Communication:</strong> Bidirectional but one direction at a time. Requires CSMA/CD protocols, collision detection, exponential backoff. Channel efficiency: 30-70%. Applications: walkie-talkies, traditional Ethernet, CB radio, token ring.
+    </div>
+
+    <div class="content-block">
+        <strong>Full-Duplex Communication:</strong> Simultaneous bidirectional communication. Implementation: separate paths or signal processing. Features: switched architectures, dedicated connections, multiplexing (FDD/TDD). Efficiency: nearly 100% both directions. Applications: modern phones, Ethernet switches, cellular networks, video conferencing.
+    </div>
+
+    <div class="content-block">
+        <strong>Advanced Flow Mechanisms:</strong> Stop-and-Wait <span class="formula">(U = 1/(1+2a))</span>, Sliding Window (multiple outstanding frames), Go-Back-N (retransmit from error), Selective Repeat (retransmit only erroneous).
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Zoom calls use full-duplex - simultaneously transmit your audio/video while receiving others' streams, enabling natural interaction.
+    </div>
+
+    <h1 class="main-title">4. Types of Network Connections</h1>
+
+    <div class="subsection-title">Connection-Oriented vs Connectionless:</div>
+    
+    <div class="content-block">
+        <strong>Connection-Oriented:</strong> Establishes dedicated virtual circuit before data transfer. Three phases: establishment, data transfer, termination. TCP provides reliable delivery, ordered packets, flow control, error correction. Applications: file transfers, web browsing, email.
+    </div>
+
+    <div class="content-block">
+        <strong>Connectionless:</strong> Sends packets independently without setup. UDP provides minimal overhead, no reliability guarantees, faster transmission. Applications: video streaming, gaming, DNS, VoIP where speed matters more than perfect delivery.
+    </div>
+
+    <div class="subsection-title">Point-to-Point vs Multi-Point:</div>
+    
+    <div class="content-block">
+        <strong>Point-to-Point:</strong> Dedicated link between two devices. High security, guaranteed bandwidth, low latency, expensive. Examples: leased lines, VPN tunnels, fiber connections.
+    </div>
+
+    <div class="content-block">
+        <strong>Multi-Point:</strong> Shared medium among multiple devices. Cost-effective, requires access control, potential collisions, broadcast capability. Examples: WiFi, cable TV, satellite networks.
+    </div>
+
+    <div class="subsection-title">Circuit vs Packet Switching:</div>
+    
+    <div class="content-block">
+        <strong>Circuit Switching:</strong> Dedicated physical/virtual circuit for communication duration. Guaranteed bandwidth, constant delay, resource waste during idle. Example: telephone networks.
+    </div>
+
+    <div class="content-block">
+        <strong>Packet Switching:</strong> Data divided into packets transmitted independently. Types: Datagram (connectionless) and Virtual Circuit (connection-oriented). Efficient utilization, fault tolerance, cost-effective for bursty traffic.
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Smartphones use multiple connection types - circuit-switched voice calls, packet-switched data browsing, multi-point WiFi sharing, combining TCP for reliability and UDP for real-time streaming.
+    </div>
+
+    <h1 class="main-title">5. Advanced Data Flow Concepts and Applications</h1>
+
+    <div class="subsection-title">Multiplexing Techniques:</div>
+    
+    <div class="content-block">
+        <strong>FDM (Frequency Division):</strong> Different frequencies for simultaneous transmissions. Used in cable TV, radio. Advantages: simultaneous transmission. Disadvantages: guard bands, crosstalk.
+    </div>
+
+    <div class="content-block">
+        <strong>TDM (Time Division):</strong> Time slots for different users. Types: Synchronous (fixed slots), Statistical (dynamic). Used in T1/E1, GSM. Efficient bandwidth, requires synchronization.
+    </div>
+
+    <div class="content-block">
+        <strong>WDM (Wavelength Division):</strong> Different light wavelengths in fiber. DWDM supports 80+ channels. Massive capacity, format transparent.
+    </div>
+
+    <div class="content-block">
+        <strong>CDMA (Code Division):</strong> Unique codes per user, same frequency. Used in 3G cellular. Advantages: security, capacity. Disadvantages: near-far problem, complexity.
+    </div>
+
+    <div class="subsection-title">Quality of Service (QoS):</div>
+    <div class="content-block">
+        Traffic classification (voice > video > data), traffic shaping (rate control), queue management (priority queues), congestion avoidance.
+    </div>
+
+    <div class="subsection-title">Modern Architectures:</div>
+    
+    <div class="content-block">
+        <strong>SDN (Software Defined Networking):</strong> Centralized control separated from data plane. Programmable networks, dynamic configuration.
+    </div>
+
+    <div class="content-block">
+        <strong>NFV (Network Function Virtualization):</strong> Virtual functions replacing dedicated hardware. Flexibility, cost reduction.
+    </div>
+
+    <div class="subsection-title">Performance Metrics:</div>
+    <div class="content-block">
+        Throughput (actual data rate), Latency (end-to-end delay), Jitter (packet arrival variation), Packet Loss (percentage lost), Bandwidth Utilization (link efficiency).
+    </div>
+
+    <div class="subsection-title">Emerging Technologies:</div>
+    <div class="content-block">
+        5G networks (ultra-low latency, massive IoT), IPv6 (expanded addressing), Network Slicing (virtual instances), AI/ML networking (intelligent management).
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Application:</span> Smart cities integrate all concepts - 5G connectivity, IoT sensors with multiplexing, QoS for emergency services, autonomous vehicles requiring ultra-low latency, smart grids with secure real-time monitoring, demonstrating complete integration of data representation and flow concepts.
+    </div>
+
+    <h1 class="section-title">Network Topologies: Physical and Logical Structures</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition and Types:</span> Network topology refers to the physical and logical arrangement of network devices and their interconnections. Physical topology describes actual cable layout, while logical topology defines data flow patterns. Topology selection impacts performance, cost, scalability, and fault tolerance.
+    </div>
+
+    <ol class="types-section">
+        <li class="type-item">
+            <strong>Bus Topology:</strong> All devices connect to single central cable (backbone) acting as shared medium. Data travels along entire bus, received by all but processed only by intended recipient.
+            <div class="advantages">
+                <span class="advantages-title">Advantages:</span> Simple installation, cost-effective, easy extension.
+            </div>
+            <div class="disadvantages">
+                <span class="disadvantages-title">Disadvantages:</span> Single point of failure, performance degradation with more devices, difficult troubleshooting.
+            </div>
+            <div class="content-block">
+                <strong>Applications:</strong> Early Ethernet (10BASE2, 10BASE5), small networks.
+            </div>
+        </li>
+
+        <li class="type-item">
+            <strong>Star Topology:</strong> All devices connect directly to central hub/switch. Central device manages communications, forwarding data between devices.
+            <div class="advantages">
+                <span class="advantages-title">Advantages:</span> Excellent fault tolerance, easy troubleshooting, good performance with dedicated connections, simple device addition/removal.
+            </div>
+            <div class="disadvantages">
+                <span class="disadvantages-title">Disadvantages:</span> Central device single point of failure, higher cable costs, port capacity limitations. Modern implementations use switches creating collision-free full-duplex environment.
+            </div>
+        </li>
+
+        <li class="type-item">
+            <strong>Ring Topology:</strong> Devices connected in closed circle, each connecting to two neighbors. Data travels unidirectionally or bidirectionally using token passing mechanism.
+            <div class="advantages">
+                <span class="advantages-title">Advantages:</span> Predictable performance, no collisions, equal access.
+            </div>
+            <div class="disadvantages">
+                <span class="disadvantages-title">Disadvantages:</span> Network failure if any connection breaks, difficult reconfiguration, adding/removing devices disrupts network.
+            </div>
+            <div class="content-block">
+                <strong>Example:</strong> Token Ring, FDDI networks.
+            </div>
+        </li>
+
+        <li class="type-item">
+            <strong>Mesh Topology:</strong> Direct connections between devices. Full mesh connects every device to every other <span class="formula">(n(n-1)/2 connections for n devices)</span>. Partial mesh implements selective connections.
+            <div class="advantages">
+                <span class="advantages-title">Advantages:</span> Maximum fault tolerance, optimal performance, high security.
+            </div>
+            <div class="disadvantages">
+                <span class="disadvantages-title">Disadvantages:</span> Expensive, complex configuration, excessive cabling.
+            </div>
+        </li>
+
+        <li class="type-item">
+            <strong>Hybrid Topologies:</strong> Combine multiple topologies optimizing cost and performance.
+        </li>
+
+        <li class="type-item">
+            <strong>Star-Bus:</strong> Multiple stars connected via backbone.
+        </li>
+
+        <li class="type-item">
+            <strong>Tree/Hierarchical:</strong> Access layer (stars), Distribution layer (partial mesh), Core layer (full/partial mesh). Modern enterprise networks use three-tier architecture for scalability and redundancy.
+        </li>
+    </ol>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> University campus networks use hybrid topology - dormitories with star topology switches, building switches in ring configuration, campus backbone partial mesh to data center, WiFi access points creating wireless stars, providing comprehensive coverage with multiple redundancy levels.
+    </div>
+
+    <h1 class="section-title">Network Protocols: Communication Standards and Implementation</h1>
+
+    <div class="content-block">
+        <span class="definition">Protocol Fundamentals:</span> Network protocols are formal rules governing device communication, defining message formats, transmission procedures, error handling, addressing, and timing. Protocols operate in layered architecture with each layer providing services to upper layers while using lower layer services.
+    </div>
+
+    <div class="subsection-title">Physical Layer Protocols:</div>
+    <div class="content-block">
+        Define electrical and mechanical specifications.
+    </div>
+    
+    <div class="content-block">
+        <strong>Ethernet standards:</strong> 10BASE-T (10 Mbps twisted pair), 100BASE-TX (Fast Ethernet Cat5), 1000BASE-T (Gigabit Cat5e/6), 10GBASE-T (10 Gigabit Cat6a/7).
+    </div>
+    
+    <div class="content-block">
+        <strong>Wireless:</strong> 802.11a/b/g/n/ac/ax with different frequencies (2.4GHz, 5GHz, 6GHz), speeds, and modulation techniques.
+    </div>
+    
+    <div class="content-block">
+        <strong>Fiber:</strong> Single-mode and multi-mode specifications for various distances.
+    </div>
+
+    <div class="subsection-title">Data Link Layer Protocols:</div>
+    <div class="content-block">
+        Handle framing and media access.
+    </div>
+    
+    <div class="content-block">
+        <strong>Ethernet:</strong> Uses CSMA/CD for shared media, full-duplex switching for modern networks. Frame structure includes preamble, MAC addresses, EtherType, data, and Frame Check Sequence (CRC-32).
+    </div>
+    
+    <div class="content-block">
+        <strong>WiFi:</strong> Uses CSMA/CA with RTS/CTS for collision avoidance due to hidden terminal problem.
+    </div>
+
+    <div class="subsection-title">Network Layer Protocols:</div>
+    <div class="content-block">
+        Provide logical addressing and routing.
+    </div>
+    
+    <div class="content-block">
+        <strong>IPv4:</strong> 32-bit addresses, approximately 4.3 billion unique addresses. Header contains version, length, ToS, identification, flags, TTL, protocol, checksum, source/destination addresses.
+    </div>
+    
+    <div class="content-block">
+        <strong>IPv6:</strong> 128-bit addresses, virtually unlimited space, simplified header structure.
+    </div>
+    
+    <div class="content-block">
+        <strong>Routing protocols:</strong> RIP (distance vector), OSPF (link state), BGP (path vector) for different scales.
+    </div>
+
+    <div class="subsection-title">Transport Layer Protocols:</div>
+    <div class="content-block">
+        Ensure reliable end-to-end communication.
+    </div>
+    
+    <div class="content-block">
+        <strong>TCP:</strong> Connection-oriented, reliable service with three-way handshake, sequence numbering, acknowledgments, flow control, congestion control.
+    </div>
+    
+    <div class="content-block">
+        <strong>UDP:</strong> Connectionless, unreliable but efficient for real-time applications. Port numbers identify applications/services.
+    </div>
+
+    <div class="subsection-title">Application Layer Protocols:</div>
+    <div class="content-block">
+        Enable network services.
+    </div>
+    
+    <div class="content-block">
+        <strong>HTTP/HTTPS:</strong> Web browsing with methods (GET, POST), status codes, headers.
+    </div>
+    
+    <div class="content-block">
+        <strong>SMTP/POP3/IMAP:</strong> Email transmission and retrieval.
+    </div>
+    
+    <div class="content-block">
+        <strong>FTP:</strong> File transfer with control and data connections.
+    </div>
+    
+    <div class="content-block">
+        <strong>DNS:</strong> Domain name resolution using hierarchical distributed database.
+    </div>
+    
+    <div class="content-block">
+        <strong>DHCP:</strong> Automatic IP configuration.
+    </div>
+
+    <div class="subsection-title">Advanced Protocols:</div>
+    
+    <div class="content-block">
+        <strong>SCTP:</strong> Reliable message-oriented transport with multi-streaming and multi-homing.
+    </div>
+    
+    <div class="content-block">
+        <strong>QUIC:</strong> Reduced latency web protocol with built-in encryption.
+    </div>
+    
+    <div class="content-block">
+        <strong>IPSec:</strong> Network layer security with AH and ESP.
+    </div>
+    
+    <div class="content-block">
+        <strong>TLS:</strong> Application layer security for web communications.
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Web browsing demonstrates protocol stack - user enters URL (HTTP), DNS resolution, TCP connection establishment, IP routing through Internet, Ethernet local delivery, physical transmission, with each layer adding headers and performing specific functions transparently.
+    </div>
+
+    <h1 class="section-title">Standards Organizations and Protocol Suites</h1>
+
+    <div class="subsection-title">Standards Organizations:</div>
+
+    <div class="content-block">
+        <strong>IEEE (Institute of Electrical and Electronics Engineers):</strong> Creates 802 series standards for LANs and MANs.
+        <ul class="protocol-list">
+            <li><strong>802.3 (Ethernet):</strong> CSMA/CD access method, physical specifications.</li>
+            <li><strong>802.11 (WiFi):</strong> Wireless LAN standards with various amendments.</li>
+            <li><strong>802.1Q:</strong> VLAN tagging for network segmentation.</li>
+            <li><strong>802.1X:</strong> Port-based access control with authentication.</li>
+        </ul>
+    </div>
+
+    <div class="content-block">
+        <strong>IETF (Internet Engineering Task Force):</strong> Develops Internet protocols through RFC documents. Manages TCP/IP suite including IPv4/IPv6, TCP, UDP, ICMP, routing protocols. Creates application standards like HTTP, SMTP, DNS. RFC process involves drafts, review, working groups, and publication as standards-track, informational, or experimental.
+    </div>
+
+    <div class="content-block">
+        <strong>ISO (International Organization for Standardization):</strong> Created OSI seven-layer reference model (Physical, Data Link, Network, Transport, Session, Presentation, Application). Develops network management, security, and QoS standards. While complete OSI stack rarely implemented, reference model remains fundamental for network understanding.
+    </div>
+
+    <div class="content-block">
+        <strong>ITU (International Telecommunication Union):</strong> UN agency for telecommunications.
+        <ul class="protocol-list">
+            <li><strong>ITU-T:</strong> Develops recommendations including X.25 (packet switching), V-series (modems), G-series (transmission), H-series (multimedia).</li>
+            <li>Coordinates spectrum allocation and satellite orbits.</li>
+            <li>Develops 5G, IoT, and AI telecommunications standards.</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">TCP/IP Protocol Suite Architecture:</div>
+    
+    <div class="content-block">
+        Four-layer model:
+        <ul class="protocol-list">
+            <li><strong>Application</strong> (HTTP, FTP, SMTP, DNS)</li>
+            <li><strong>Transport</strong> (TCP, UDP)</li>
+            <li><strong>Internet</strong> (IP, ICMP, ARP)</li>
+            <li><strong>Network Access</strong> (Ethernet, WiFi)</li>
+        </ul>
+        Modular design enables protocol independence and flexibility.
+    </div>
+
+    <div class="subsection-title">Quality of Service Standards:</div>
+    
+    <div class="content-block">
+        <strong>IntServ:</strong> Per-flow resource reservation via RSVP, guaranteed performance but limited scalability.
+    </div>
+    
+    <div class="content-block">
+        <strong>DiffServ:</strong> Traffic classification into behavior aggregates, scalable but less granular.
+    </div>
+    
+    <div class="content-block">
+        <strong>802.1p:</strong> Layer 2 QoS through VLAN priority bits.
+    </div>
+
+    <div class="subsection-title">Routing Protocol Classifications:</div>
+    
+    <div class="content-block">
+        <strong>Interior Gateway Protocols (IGP):</strong> Within autonomous systems. Distance Vector (RIP, EIGRP) share tables with neighbors. Link State (OSPF, IS-IS) maintain topology databases.
+    </div>
+    
+    <div class="content-block">
+        <strong>Exterior Gateway Protocols (EGP):</strong> Between autonomous systems. BGP uses path vector algorithm with policy-based decisions.
+    </div>
+
+    <div class="subsection-title">Network Management:</div>
+    
+    <div class="content-block">
+        <strong>SNMP:</strong> Centralized monitoring through Management Information Bases (MIBs). Versions include v1 (basic), v2c (bulk operations), v3 (security).
+    </div>
+    
+    <div class="content-block">
+        <strong>NTP:</strong> Precise time synchronization critical for security and distributed applications.
+    </div>
+
+    <div class="subsection-title">Emerging Standards:</div>
+    
+    <div class="content-block">
+        <strong>SDN:</strong> OpenFlow separates control from data plane enabling centralized programming.
+    </div>
+    
+    <div class="content-block">
+        <strong>NFV:</strong> Virtual network functions replacing hardware.
+    </div>
+    
+    <div class="content-block">
+        <strong>IBN:</strong> High-level policy specification automatically translated to configurations.
+    </div>
+    
+    <div class="content-block">
+        <strong>WiFi Evolution:</strong> From 802.11 (2 Mbps) to 802.11ax/WiFi 6 (multi-gigabit) with continuous speed, range, and efficiency improvements.
+    </div>
+
+    <div class="subsection-title">Standards Categories:</div>
+    
+    <div class="content-block">
+        <strong>De Facto:</strong> Market-driven adoption (TCP/IP, Ethernet).
+    </div>
+    
+    <div class="content-block">
+        <strong>De Jure:</strong> Formally adopted through official processes.
+    </div>
+    
+    <div class="content-block">
+        <strong>Proprietary:</strong> Company-controlled, potentially limiting interoperability but enabling innovation.
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Modern smartphones demonstrate multiple standards integration - IEEE 802.11 WiFi, IEEE 802.3 Ethernet, ITU mobile standards (3G/4G/5G), IETF Internet protocols (TCP/IP, HTTP, DNS), application-layer standards for email and messaging, all coordinated through international organizations ensuring global interoperability across diverse networks and services.
+    </div>
+
+    <h1 class="section-title">OSI Model Overview and Seven Layers</h1>
+
+    <div class="subsection-title">Definition and Purpose:</div>
+    <ul class="characteristics-list">
+        <li>OSI (Open Systems Interconnection) reference model developed by ISO in 1984</li>
+        <li>Seven-layer conceptual framework for standardizing network communication</li>
+        <li>Divides complex networking into manageable, independent layers</li>
+        <li>Enables modular design, protocol independence, and simplified troubleshooting</li>
+        <li>Facilitates interoperability between different vendors' equipment</li>
+    </ul>
+
+    <div class="layer-section">
+        <div class="layer-title">Layer 1 - Physical Layer:</div>
+        <div class="content-block">
+            <strong>Function:</strong> Defines specifications for physical connections and bit transmission
+        </div>
+        <div class="content-block">
+            <strong>Responsibilities:</strong>
+            <ul class="nested-list">
+                <li>Electrical signal specifications (voltage levels, timing, distances)</li>
+                <li>Mechanical connector specifications (cable types, pin assignments)</li>
+                <li>Bit synchronization and encoding methods</li>
+                <li>Transmission medium characteristics</li>
+                <li>Data rate specifications and duplex configuration</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>Components:</strong> NICs, cables (twisted pair, fiber, coaxial), hubs, repeaters, modems
+        </div>
+        <div class="content-block">
+            <strong>Protocols:</strong> 10BASE-T, 100BASE-TX, 1000BASE-T, WiFi physical (802.11 series), RS-232
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">Layer 2 - Data Link Layer:</div>
+        <div class="content-block">
+            <strong>Function:</strong> Reliable data transfer between directly connected devices
+        </div>
+        <div class="content-block">
+            <strong>Sublayers:</strong>
+            <ul class="nested-list">
+                <li>LLC (Logical Link Control): Upper layer interface management</li>
+                <li>MAC (Media Access Control): Medium access and device addressing</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>Responsibilities:</strong>
+            <ul class="nested-list">
+                <li>Frame synchronization using start/end delimiters</li>
+                <li>Error detection using CRC (Cyclic Redundancy Check)</li>
+                <li>Flow control preventing buffer overflow</li>
+                <li>Collision detection and avoidance</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>Components:</strong> Switches, bridges, wireless access points
+        </div>
+        <div class="content-block">
+            <strong>Protocols:</strong> Ethernet (802.3), WiFi (802.11), PPP, HDLC
+        </div>
+        <div class="content-block">
+            <strong>Addressing:</strong> 48-bit MAC addresses (24-bit manufacturer + 24-bit device ID)
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">Layer 3 - Network Layer:</div>
+        <div class="content-block">
+            <strong>Function:</strong> Logical addressing and routing across multiple networks
+        </div>
+        <div class="content-block">
+            <strong>Key Functions:</strong>
+            <ul class="nested-list">
+                <li>Logical addressing using hierarchical schemes</li>
+                <li>Routing table maintenance and route calculation</li>
+                <li>Packet forwarding based on destination addresses</li>
+                <li>Fragmentation and reassembly for different MTUs</li>
+                <li>Congestion control and QoS implementation</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>Addressing:</strong>
+            <ul class="nested-list">
+                <li>IPv4: 32-bit addresses (dotted decimal like 192.168.1.1)</li>
+                <li>IPv6: 128-bit addresses (hexadecimal like 2001:db8::1)</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>Components:</strong> Routers, Layer 3 switches, firewalls
+        </div>
+        <div class="content-block">
+            <strong>Protocols:</strong> IP (IPv4/IPv6), ICMP, ARP, routing protocols (RIP, OSPF, BGP)
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">Layer 4 - Transport Layer:</div>
+        <div class="content-block">
+            <strong>Function:</strong> Reliable end-to-end delivery between applications
+        </div>
+        <div class="content-block">
+            <strong>Key Services:</strong>
+            <ul class="nested-list">
+                <li>Segmentation and reassembly of large messages</li>
+                <li>Connection management (establish, maintain, terminate)</li>
+                <li>Error detection and recovery mechanisms</li>
+                <li>Flow control preventing sender overwhelming receiver</li>
+                <li>Multiplexing through port numbers</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>TCP (Transmission Control Protocol):</strong>
+            <ul class="nested-list">
+                <li>Connection-oriented, reliable service</li>
+                <li>Three-way handshake (SYN, SYN-ACK, ACK)</li>
+                <li>Sequence numbering for ordered delivery</li>
+                <li>Acknowledgments and sliding window flow control</li>
+                <li>Applications: Web browsing, file transfer, email</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>UDP (User Datagram Protocol):</strong>
+            <ul class="nested-list">
+                <li>Connectionless, unreliable but efficient</li>
+                <li>Minimal overhead, faster transmission</li>
+                <li>Applications: Video streaming, gaming, DNS queries</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>Port Numbers:</strong> Well-known (0-1023), registered (1024-49151), dynamic (49152-65535)
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">Layer 5 - Session Layer:</div>
+        <div class="content-block">
+            <strong>Function:</strong> Manages communication sessions between applications
+        </div>
+        <div class="content-block">
+            <strong>Services:</strong>
+            <ul class="nested-list">
+                <li>Session establishment with parameter negotiation</li>
+                <li>Session maintenance and monitoring</li>
+                <li>Session termination with resource cleanup</li>
+                <li>Synchronization with checkpoints for recovery</li>
+                <li>Dialogue control (simplex, half-duplex, full-duplex)</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>Examples:</strong> NetBIOS, RPC, SQL sessions, SSH sessions, Telnet
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">Layer 6 - Presentation Layer:</div>
+        <div class="content-block">
+            <strong>Function:</strong> Data representation, encryption, and compression
+        </div>
+        <div class="content-block">
+            <strong>Services:</strong>
+            <ul class="nested-list">
+                <li>Data format translation (ASCII, EBCDIC, Unicode)</li>
+                <li>Number representation conversion (big-endian vs little-endian)</li>
+                <li>File format handling (JPEG, GIF, MP3)</li>
+                <li>Encryption/decryption for data confidentiality</li>
+                <li>Compression for efficient transmission</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>Examples:</strong> SSL/TLS encryption, JPEG images, MPEG video, ASCII/Unicode text
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">Layer 7 - Application Layer:</div>
+        <div class="content-block">
+            <strong>Function:</strong> Network services directly to end-user applications
+        </div>
+        <div class="content-block">
+            <strong>Services:</strong>
+            <ul class="nested-list">
+                <li>File services (transfer, sharing, access)</li>
+                <li>Print services (network printing, queue management)</li>
+                <li>Message services (email, instant messaging)</li>
+                <li>Directory services (resource location)</li>
+                <li>Remote access services</li>
+            </ul>
+        </div>
+        <div class="content-block">
+            <strong>Common Protocols:</strong>
+            <ul class="nested-list">
+                <li>HTTP/HTTPS: Web browsing with request/response model</li>
+                <li>FTP: File transfer with control and data connections</li>
+                <li>SMTP: Email transmission, POP3/IMAP: Email retrieval</li>
+                <li>DNS: Domain name resolution using distributed database</li>
+                <li>DHCP: Automatic IP address assignment</li>
+                <li>SNMP: Network management and monitoring</li>
+            </ul>
+        </div>
+    </div>
+
+    <h1 class="section-title">Data Flow, Encapsulation, and Implementation</h1>
+
+    <div class="subsection-title">Data Encapsulation Process (Sender):</div>
+    <ul class="protocol-list">
+        <li><strong>Application Layer:</strong> Creates user data (emails, web requests)</li>
+        <li><strong>Presentation Layer:</strong> Adds encryption, compression, format conversion</li>
+        <li><strong>Session Layer:</strong> Adds session management information</li>
+        <li><strong>Transport Layer:</strong> Creates segments (TCP) or datagrams (UDP)
+            <ul class="nested-list">
+                <li>Adds port numbers, sequence numbers, acknowledgment info</li>
+            </ul>
+        </li>
+        <li><strong>Network Layer:</strong> Creates packets with IP addresses and routing info</li>
+        <li><strong>Data Link Layer:</strong> Creates frames with MAC addresses and CRC</li>
+        <li><strong>Physical Layer:</strong> Converts frames to bits (electrical/optical signals)</li>
+    </ul>
+
+    <div class="subsection-title">De-encapsulation Process (Receiver):</div>
+    <ul class="protocol-list">
+        <li><strong>Physical Layer:</strong> Receives signals, converts to bits</li>
+        <li><strong>Data Link Layer:</strong> Processes frames, checks errors, extracts packets</li>
+        <li><strong>Network Layer:</strong> Examines IP headers, makes routing decisions</li>
+        <li><strong>Transport Layer:</strong> Handles reliability, flow control, delivers to applications</li>
+        <li><strong>Session Layer:</strong> Manages session state and synchronization</li>
+        <li><strong>Presentation Layer:</strong> Handles decryption, decompression, format conversion</li>
+        <li><strong>Application Layer:</strong> Delivers final data to user application</li>
+    </ul>
+
+    <div class="subsection-title">Protocol Data Units (PDUs):</div>
+    <ul class="protocol-list">
+        <li><strong>Layer 7 (Application):</strong> Data</li>
+        <li><strong>Layer 6 (Presentation):</strong> Data</li>
+        <li><strong>Layer 5 (Session):</strong> Data</li>
+        <li><strong>Layer 4 (Transport):</strong> Segments (TCP) / Datagrams (UDP)</li>
+        <li><strong>Layer 3 (Network):</strong> Packets</li>
+        <li><strong>Layer 2 (Data Link):</strong> Frames</li>
+        <li><strong>Layer 1 (Physical):</strong> Bits</li>
+    </ul>
+
+    <div class="subsection-title">OSI vs TCP/IP Model Comparison:</div>
+    
+    <div class="specifications">
+        <strong>OSI Model:</strong>
+        <ul class="nested-list">
+            <li>Seven layers, theoretical reference</li>
+            <li>Comprehensive but complex</li>
+            <li>Not widely implemented as complete stack</li>
+        </ul>
+    </div>
+    
+    <div class="specifications">
+        <strong>TCP/IP Model:</strong>
+        <ul class="nested-list">
+            <li>Four practical layers</li>
+            <li>Application (combines OSI 5-7)</li>
+            <li>Transport (same as OSI 4)</li>
+            <li>Internet (same as OSI 3)</li>
+            <li>Network Access (combines OSI 1-2)</li>
+            <li>Actual Internet implementation basis</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Layer Interaction Principles:</div>
+    <ul class="protocol-list">
+        <li><strong>Layer Independence:</strong> Each operates independently</li>
+        <li><strong>Service Interface:</strong> Each provides services to layer above</li>
+        <li><strong>Peer Communication:</strong> Logical communication between same layers</li>
+        <li><strong>Protocol Stack:</strong> Combination of protocols working together</li>
+        <li><strong>Encapsulation:</strong> Each layer adds its own header information</li>
+    </ul>
+
+    <div class="subsection-title">Troubleshooting Approaches:</div>
+    
+    <div class="content-block">
+        <strong>Bottom-Up Method:</strong>
+        <ul class="nested-list">
+            <li>Physical: Check cables, power, connectivity</li>
+            <li>Data Link: Verify switch operation, MAC addresses</li>
+            <li>Network: Check IP configuration, routing tables</li>
+            <li>Transport: Test port accessibility, connection establishment</li>
+            <li>Application: Investigate application-specific issues</li>
+        </ul>
+    </div>
+    
+    <div class="content-block">
+        <strong>Top-Down Method:</strong>
+        <ul class="nested-list">
+            <li>Start with application symptoms</li>
+            <li>Work down through layers identifying problem source</li>
+            <li>More efficient for application-related problems</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Security Considerations by Layer:</div>
+    <ul class="protocol-list">
+        <li><strong>Physical:</strong> Cable security, electromagnetic interference protection</li>
+        <li><strong>Data Link:</strong> MAC address filtering, 802.1X port authentication</li>
+        <li><strong>Network:</strong> Firewalls, IPSec, access control lists</li>
+        <li><strong>Transport:</strong> SSL/TLS encryption, port security</li>
+        <li><strong>Session:</strong> Secure session management protocols</li>
+        <li><strong>Presentation:</strong> Data encryption, digital certificates</li>
+        <li><strong>Application:</strong> User authentication, application-specific security</li>
+    </ul>
+
+    <div class="subsection-title">Performance Impact Factors:</div>
+    <ul class="protocol-list">
+        <li><strong>Physical:</strong> Bandwidth limitations, signal degradation, distance</li>
+        <li><strong>Data Link:</strong> Frame overhead, collision handling delays</li>
+        <li><strong>Network:</strong> Routing delays, packet fragmentation overhead</li>
+        <li><strong>Transport:</strong> Connection establishment overhead, flow control</li>
+        <li><strong>Upper Layers:</strong> Processing delays, encryption/compression overhead</li>
+    </ul>
+
+    <div class="subsection-title">Modern Implementation Reality:</div>
+    <ul class="protocol-list">
+        <li>Complete OSI stack rarely implemented in practice</li>
+        <li>Most networks use TCP/IP protocol suite</li>
+        <li>OSI concepts apply universally for understanding</li>
+        <li>Many protocols span multiple OSI layers</li>
+        <li>Model remains valuable for education and troubleshooting</li>
+    </ul>
+
+    <div class="subsection-title">Real-world Examples:</div>
+    <ul class="protocol-list">
+        <li><strong>Email Transmission:</strong> SMTP (App) → TCP (Transport) → IP (Network) → Ethernet (Data Link) → Electrical signals (Physical)</li>
+        <li><strong>Web Browsing:</strong> HTTP/HTTPS (App) → TLS (Presentation) → TCP (Transport) → IP (Network) → WiFi/Ethernet (Data Link) → Radio/Electrical (Physical)</li>
+        <li><strong>Video Streaming:</strong> Streaming protocol (App) → Compression (Presentation) → UDP (Transport) → IP (Network) → Local frames (Data Link) → Physical transmission</li>
+    </ul>
+
+    <h1 class="section-title">Transmission Media</h1>
+
+    <div class="content-block">
+        <ul class="characteristics-list">
+            <li><strong>Definition:</strong> Physical pathways that carry data signals from one device to another in a network</li>
+            <li><strong>Purpose:</strong> Enable communication between network devices by transmitting electromagnetic signals</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Classification:</div>
+    <ul class="types-section">
+        <li><strong>Guided Media (Wired):</strong> Physical medium guides signals
+            <ul class="nested-list">
+                <li>Twisted Pair Cable, Coaxial Cable, Fiber Optic Cable</li>
+            </ul>
+        </li>
+        <li><strong>Unguided Media (Wireless):</strong> Signals transmitted through air/space
+            <ul class="nested-list">
+                <li>Radio Waves, Microwaves, Infrared, Satellite</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="subsection-title">Guided Transmission Media</div>
+
+    <div class="layer-section">
+        <div class="layer-title">A. Twisted Pair Cable:</div>
+        <ul class="nested-list">
+            <li><strong>Structure:</strong> Two insulated copper wires twisted together</li>
+            <li><strong>Types:</strong>
+                <ul class="nested-list">
+                    <li><strong>UTP (Unshielded):</strong> No metallic shield, cheaper, commonly used in LANs</li>
+                    <li><strong>STP (Shielded):</strong> Metallic shield reduces interference, more expensive</li>
+                </ul>
+            </li>
+            <li><strong>Categories:</strong> Cat 3, Cat 5, Cat 5e, Cat 6, Cat 6a, Cat 7</li>
+            <li><strong>Data Rate:</strong> Up to 10 Gbps (Cat 6a/7)</li>
+            <li><strong>Distance:</strong> Up to 100 meters</li>
+            <li><strong>Applications:</strong> Ethernet networks, telephone systems</li>
+        </ul>
+        <div class="real-life-example">
+            <span class="real-life-title">Real-life Example:</span> Office building network cables connecting computers to switches
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">B. Coaxial Cable:</div>
+        <ul class="nested-list">
+            <li><strong>Structure:</strong> Central conductor, insulating layer, metallic shield, outer jacket</li>
+            <li><strong>Types:</strong>
+                <ul class="nested-list">
+                    <li><strong>Baseband:</strong> Single signal transmission</li>
+                    <li><strong>Broadband:</strong> Multiple signal transmission</li>
+                </ul>
+            </li>
+            <li><strong>Data Rate:</strong> Up to 10 Mbps (Ethernet), 1 Gbps (modern versions)</li>
+            <li><strong>Distance:</strong> Up to 500 meters</li>
+            <li><strong>Applications:</strong> Cable TV, older Ethernet networks</li>
+        </ul>
+        <div class="real-life-example">
+            <span class="real-life-title">Real-life Example:</span> Cable TV connections from street to homes
+        </div>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">C. Fiber Optic Cable:</div>
+        <ul class="nested-list">
+            <li><strong>Structure:</strong> Glass/plastic core, cladding, protective coating</li>
+            <li><strong>Types:</strong>
+                <ul class="nested-list">
+                    <li><strong>Single Mode:</strong> One light path, long distance, expensive</li>
+                    <li><strong>Multi Mode:</strong> Multiple light paths, shorter distance, cheaper</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="advantages">
+            <span class="advantages-title">Advantages:</span>
+            <ul class="nested-list">
+                <li>Very high bandwidth (up to 100+ Gbps)</li>
+                <li>Long distance transmission (up to 100+ km)</li>
+                <li>Immune to electromagnetic interference</li>
+                <li>Secure transmission</li>
+            </ul>
+        </div>
+        <div class="disadvantages">
+            <span class="disadvantages-title">Disadvantages:</span>
+            <ul class="nested-list">
+                <li>Expensive installation</li>
+                <li>Fragile</li>
+                <li>Requires skilled technicians</li>
+            </ul>
+        </div>
+        <div class="real-life-example">
+            <span class="real-life-title">Real-life Example:</span> Internet backbone connections between cities, submarine cables
+        </div>
+    </div>
+
+    <div class="subsection-title">Unguided Transmission Media</div>
+
+    <div class="layer-section">
+        <div class="layer-title">A. Radio Waves:</div>
+        <ul class="nested-list">
+            <li><strong>Frequency Range:</strong> 3 KHz to 1 GHz</li>
+            <li><strong>Propagation:</strong> Omnidirectional</li>
+            <li><strong>Applications:</strong> AM/FM radio, WiFi, Bluetooth</li>
+            <li><strong>Advantages:</strong> Can penetrate walls, long range</li>
+            <li><strong>Disadvantages:</strong> Interference issues</li>
+        </ul>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">B. Microwaves:</div>
+        <ul class="nested-list">
+            <li><strong>Frequency Range:</strong> 1 GHz to 300 GHz</li>
+            <li><strong>Propagation:</strong> Line-of-sight</li>
+            <li><strong>Applications:</strong> Cellular networks, satellite communication</li>
+            <li><strong>Advantages:</strong> High bandwidth</li>
+            <li><strong>Disadvantages:</strong> Requires line-of-sight, weather dependent</li>
+        </ul>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">C. Infrared:</div>
+        <ul class="nested-list">
+            <li><strong>Frequency Range:</strong> 300 GHz to 400 THz</li>
+            <li><strong>Applications:</strong> Remote controls, short-range data transfer</li>
+            <li><strong>Advantages:</strong> No interference with radio frequencies</li>
+            <li><strong>Disadvantages:</strong> Cannot penetrate walls, short range</li>
+        </ul>
+        <div class="real-life-example">
+            <span class="real-life-title">Real-life Example:</span> WiFi router using radio waves to connect devices wirelessly
+        </div>
+    </div>
+
+    <h1 class="main-title">2. Local Area Network (LAN)</h1>
+
+    <div class="content-block">
+        <ul class="characteristics-list">
+            <li><strong>Definition:</strong> Network connecting devices within limited geographical area (building, campus)</li>
+            <li><strong>Characteristics:</strong>
+                <ul class="nested-list">
+                    <li>High data transfer rates (10 Mbps to 100+ Gbps)</li>
+                    <li>Low latency</li>
+                    <li>Privately owned</li>
+                    <li>Limited geographical scope</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">LAN Topologies:</div>
+    <ul class="protocol-list">
+        <li><strong>Bus:</strong> All devices connected to single cable</li>
+        <li><strong>Star:</strong> All devices connected to central hub/switch</li>
+        <li><strong>Ring:</strong> Devices connected in circular fashion</li>
+        <li><strong>Mesh:</strong> Every device connected to every other device</li>
+    </ul>
+
+    <h1 class="main-title">3. Wired LAN</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition:</span> LAN using physical cables for connectivity
+    </div>
+
+    <div class="subsection-title">Ethernet Standards:</div>
+    <ul class="protocol-list">
+        <li><strong>10Base-T:</strong> 10 Mbps over twisted pair</li>
+        <li><strong>100Base-T (Fast Ethernet):</strong> 100 Mbps over twisted pair</li>
+        <li><strong>1000Base-T (Gigabit Ethernet):</strong> 1 Gbps over twisted pair</li>
+        <li><strong>10GBase-T:</strong> 10 Gbps over twisted pair</li>
+    </ul>
+
+    <div class="subsection-title">Components:</div>
+    <ul class="protocol-list">
+        <li><strong>Network Interface Card (NIC):</strong> Connects device to network</li>
+        <li><strong>Switch:</strong> Connects multiple devices, creates separate collision domains</li>
+        <li><strong>Hub:</strong> Connects devices (legacy, creates single collision domain)</li>
+        <li><strong>Router:</strong> Connects different networks</li>
+    </ul>
+
+    <div class="advantages">
+        <span class="advantages-title">Advantages:</span>
+        <ul class="nested-list">
+            <li>Reliable and stable connection</li>
+            <li>High speed data transfer</li>
+            <li>Secure transmission</li>
+            <li>No interference issues</li>
+        </ul>
+    </div>
+
+    <div class="disadvantages">
+        <span class="disadvantages-title">Disadvantages:</span>
+        <ul class="nested-list">
+            <li>Limited mobility</li>
+            <li>Cable installation costs</li>
+            <li>Physical damage to cables affects connectivity</li>
+        </ul>
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Office computers connected via Ethernet cables to network switches
+    </div>
+
+    <h1 class="main-title">4. Wireless LANs (WLAN)</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition:</span> LAN using wireless technology for connectivity
+    </div>
+
+    <div class="subsection-title">IEEE 802.11 Standards:</div>
+    <ul class="protocol-list">
+        <li><strong>802.11a:</strong> 54 Mbps, 5 GHz band</li>
+        <li><strong>802.11b:</strong> 11 Mbps, 2.4 GHz band</li>
+        <li><strong>802.11g:</strong> 54 Mbps, 2.4 GHz band</li>
+        <li><strong>802.11n:</strong> Up to 600 Mbps, 2.4/5 GHz bands</li>
+        <li><strong>802.11ac:</strong> Up to 6.93 Gbps, 5 GHz band</li>
+        <li><strong>802.11ax (WiFi 6):</strong> Up to 9.6 Gbps, 2.4/5 GHz bands</li>
+    </ul>
+
+    <div class="subsection-title">Components:</div>
+    <ul class="protocol-list">
+        <li><strong>Access Point (AP):</strong> Central device providing wireless connectivity</li>
+        <li><strong>Wireless Network Interface Card:</strong> Enables wireless connectivity</li>
+        <li><strong>Wireless Router:</strong> Combines router and access point functions</li>
+    </ul>
+
+    <div class="subsection-title">WLAN Architecture:</div>
+    <ul class="protocol-list">
+        <li><strong>Infrastructure Mode:</strong> Devices connect through access point</li>
+        <li><strong>Ad-hoc Mode:</strong> Direct device-to-device communication</li>
+    </ul>
+
+    <div class="subsection-title">Security Protocols:</div>
+    <ul class="protocol-list">
+        <li><strong>WEP (Wired Equivalent Privacy):</strong> Basic, weak encryption</li>
+        <li><strong>WPA (WiFi Protected Access):</strong> Improved security</li>
+        <li><strong>WPA2:</strong> Advanced encryption (AES)</li>
+        <li><strong>WPA3:</strong> Latest standard with enhanced security</li>
+    </ul>
+
+    <div class="advantages">
+        <span class="advantages-title">Advantages:</span>
+        <ul class="nested-list">
+            <li>Mobility and flexibility</li>
+            <li>Easy installation and expansion</li>
+            <li>Cost-effective for temporary setups</li>
+        </ul>
+    </div>
+
+    <div class="disadvantages">
+        <span class="disadvantages-title">Disadvantages:</span>
+        <ul class="nested-list">
+            <li>Security vulnerabilities</li>
+            <li>Interference from other devices</li>
+            <li>Limited range</li>
+            <li>Bandwidth shared among users</li>
+        </ul>
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Coffee shop WiFi allowing customers to connect laptops and phones wirelessly
+    </div>
+
+    <h1 class="main-title">5. Connecting LANs</h1>
+
+    <div class="content-block">
+        <span class="definition">Purpose:</span> Extend network beyond single LAN limitations
+    </div>
+
+    <div class="subsection-title">LAN Interconnection Devices:</div>
+
+    <div class="layer-section">
+        <div class="layer-title">A. Repeater:</div>
+        <ul class="nested-list">
+            <li><strong>Function:</strong> Amplifies and retransmits signals</li>
+            <li><strong>Layer:</strong> Physical Layer (Layer 1)</li>
+            <li><strong>Use:</strong> Extend cable length in same network segment</li>
+        </ul>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">B. Hub:</div>
+        <ul class="nested-list">
+            <li><strong>Function:</strong> Connects multiple devices in star topology</li>
+            <li><strong>Layer:</strong> Physical Layer (Layer 1)</li>
+            <li><strong>Characteristics:</strong> Single collision domain, half-duplex</li>
+        </ul>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">C. Bridge:</div>
+        <ul class="nested-list">
+            <li><strong>Function:</strong> Connects two LAN segments</li>
+            <li><strong>Layer:</strong> Data Link Layer (Layer 2)</li>
+            <li><strong>Features:</strong> MAC address learning, collision domain separation</li>
+        </ul>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">D. Switch:</div>
+        <ul class="nested-list">
+            <li><strong>Function:</strong> Advanced bridge with multiple ports</li>
+            <li><strong>Layer:</strong> Data Link Layer (Layer 2)</li>
+            <li><strong>Features:</strong>
+                <ul class="nested-list">
+                    <li>Each port separate collision domain</li>
+                    <li>MAC address table maintenance</li>
+                    <li>Full-duplex communication</li>
+                    <li>VLAN support</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">E. Router:</div>
+        <ul class="nested-list">
+            <li><strong>Function:</strong> Connects different networks</li>
+            <li><strong>Layer:</strong> Network Layer (Layer 3)</li>
+            <li><strong>Features:</strong>
+                <ul class="nested-list">
+                    <li>IP address-based forwarding</li>
+                    <li>Broadcast domain separation</li>
+                    <li>Path determination</li>
+                    <li>Protocol conversion</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="layer-section">
+        <div class="layer-title">F. Gateway:</div>
+        <ul class="nested-list">
+            <li><strong>Function:</strong> Protocol conversion between different network architectures</li>
+            <li><strong>Layer:</strong> All layers (1-7)</li>
+            <li><strong>Use:</strong> Connect networks with different protocols</li>
+        </ul>
+        <div class="real-life-example">
+            <span class="real-life-title">Real-life Example:</span> University campus with multiple buildings connected via routers, each building having its own LAN
+        </div>
+    </div>
+
+    <h1 class="main-title">6. Virtual LAN (VLAN)</h1>
+
+    <div class="content-block">
+        <ul class="characteristics-list">
+            <li><strong>Definition:</strong> Logical grouping of devices in same broadcast domain regardless of physical location</li>
+            <li><strong>Purpose:</strong> Create separate broadcast domains within single physical network</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">VLAN Types:</div>
+    <ul class="protocol-list">
+        <li><strong>Port-based VLAN:</strong> Based on switch ports</li>
+        <li><strong>MAC-based VLAN:</strong> Based on device MAC addresses</li>
+        <li><strong>Protocol-based VLAN:</strong> Based on network protocols</li>
+        <li><strong>IP-based VLAN:</strong> Based on IP subnets</li>
+    </ul>
+
+    <div class="subsection-title">VLAN Configuration:</div>
+    <ul class="protocol-list">
+        <li><strong>Access Port:</strong> Belongs to single VLAN</li>
+        <li><strong>Trunk Port:</strong> Carries traffic for multiple VLANs</li>
+        <li><strong>VLAN ID:</strong> Unique identifier (1-4094)</li>
+    </ul>
+
+    <div class="subsection-title">VLAN Tagging:</div>
+    <ul class="protocol-list">
+        <li><strong>IEEE 802.1Q:</strong> Standard for VLAN tagging</li>
+        <li><strong>Tag:</strong> 4-byte header added to Ethernet frame</li>
+        <li><strong>Components:</strong> TPID (Tag Protocol Identifier), TCI (Tag Control Information)</li>
+    </ul>
+
+    <div class="advantages">
+        <span class="advantages-title">Advantages:</span>
+        <ul class="nested-list">
+            <li><strong>Security:</strong> Separate broadcast domains</li>
+            <li><strong>Performance:</strong> Reduced broadcast traffic</li>
+            <li><strong>Flexibility:</strong> Logical grouping independent of location</li>
+            <li><strong>Cost-effective:</strong> No additional hardware needed</li>
+            <li><strong>Simplified Management:</strong> Centralized configuration</li>
+        </ul>
+    </div>
+
+    <div class="disadvantages">
+        <span class="disadvantages-title">Disadvantages:</span>
+        <ul class="nested-list">
+            <li><strong>Complexity:</strong> Requires proper configuration</li>
+            <li><strong>Troubleshooting:</strong> More difficult to diagnose issues</li>
+            <li><strong>Inter-VLAN Communication:</strong> Requires Layer 3 device</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">VLAN Implementation:</div>
+    <ul class="protocol-list">
+        <li><strong>Step 1:</strong> Create VLANs on switches</li>
+        <li><strong>Step 2:</strong> Assign ports to VLANs</li>
+        <li><strong>Step 3:</strong> Configure trunk links between switches</li>
+        <li><strong>Step 4:</strong> Set up inter-VLAN routing if needed</li>
+    </ul>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Company network with separate VLANs for HR (VLAN 10), Finance (VLAN 20), and IT (VLAN 30) departments, all sharing same physical switches but logically separated for security
+    </div>
+
+    <h1 class="section-title">Bandwidth Utilization - Multiplexing Techniques</h1>
+
+    <h1 class="main-title">1. Introduction to Bandwidth Utilization</h1>
+
+    <div class="content-block">
+        <ul class="characteristics-list">
+            <li><strong>Definition:</strong> Efficient use of available communication channel capacity to transmit multiple signals simultaneously</li>
+            <li><strong>Purpose:</strong> Maximize data transmission efficiency and reduce communication costs</li>
+            <li><strong>Need:</strong> Single communication link can carry multiple data streams instead of dedicating separate links</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Key Concepts:</div>
+    <ul class="protocol-list">
+        <li><strong>Bandwidth:</strong> Range of frequencies that a channel can carry</li>
+        <li><strong>Channel Capacity:</strong> Maximum data rate that can be transmitted over a channel</li>
+        <li><strong>Utilization Factor:</strong> Ratio of actual data transmitted to maximum possible data transmission</li>
+    </ul>
+
+    <div class="subsection-title">Bandwidth Utilization Techniques:</div>
+    <ul class="protocol-list">
+        <li><strong>Multiplexing:</strong> Combining multiple signals into single transmission medium</li>
+        <li><strong>Spreading:</strong> Spreading signal over wider bandwidth for security/reliability</li>
+        <li><strong>Compression:</strong> Reducing data size to utilize bandwidth efficiently</li>
+    </ul>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Single cable TV line carrying hundreds of channels simultaneously instead of separate cables for each channel
+    </div>
+
+    <h1 class="main-title">2. Multiplexing Overview</h1>
+
+    <div class="content-block">
+        <ul class="characteristics-list">
+            <li><strong>Definition:</strong> Technique that allows multiple signals to share a single transmission medium</li>
+            <li><strong>Purpose:</strong> Efficiently utilize expensive communication links by combining multiple data streams</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Components:</div>
+    <ul class="protocol-list">
+        <li><strong>Multiplexer (MUX):</strong> Device that combines multiple input signals into single output</li>
+        <li><strong>Demultiplexer (DEMUX):</strong> Device that separates combined signal back into original signals</li>
+        <li><strong>Communication Link:</strong> Shared medium carrying multiplexed signal</li>
+    </ul>
+
+    <div class="subsection-title">Types of Multiplexing:</div>
+    <ul class="protocol-list">
+        <li><strong>Frequency Division Multiplexing (FDM)</strong></li>
+        <li><strong>Time Division Multiplexing (TDM)</strong></li>
+        <li><strong>Wave Division Multiplexing (WDM)</strong></li>
+        <li><strong>Code Division Multiplexing (CDM)</strong></li>
+        <li><strong>Space Division Multiplexing (SDM)</strong></li>
+    </ul>
+
+    <div class="advantages">
+        <span class="advantages-title">Advantages:</span>
+        <ul class="nested-list">
+            <li>Cost-effective utilization of expensive links</li>
+            <li>Reduced number of physical connections</li>
+            <li>Simplified network infrastructure</li>
+            <li>Better resource management</li>
+        </ul>
+    </div>
+
+    <div class="disadvantages">
+        <span class="disadvantages-title">Disadvantages:</span>
+        <ul class="nested-list">
+            <li>Complexity in implementation</li>
+            <li>Potential interference between signals</li>
+            <li>Requires synchronization (in some types)</li>
+            <li>Additional equipment needed</li>
+        </ul>
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Phone company using single fiber cable to carry thousands of phone conversations simultaneously
+    </div>
+
+    <h1 class="main-title">3. Frequency Division Multiplexing (FDM)</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition:</span> Analog multiplexing technique that combines multiple signals by assigning each a different frequency band
+    </div>
+
+    <div class="subsection-title">Working Principle:</div>
+    <ul class="protocol-list">
+        <li><strong>Step 1:</strong> Each input signal assigned unique frequency range (channel)</li>
+        <li><strong>Step 2:</strong> Signals modulated to their assigned frequency bands</li>
+        <li><strong>Step 3:</strong> All modulated signals combined into single composite signal</li>
+        <li><strong>Step 4:</strong> Composite signal transmitted over shared medium</li>
+        <li><strong>Step 5:</strong> At receiver, filters separate individual signals by frequency</li>
+    </ul>
+
+    <div class="subsection-title">Key Components:</div>
+    <ul class="protocol-list">
+        <li><strong>Band-pass Filters:</strong> Select specific frequency ranges</li>
+        <li><strong>Modulators:</strong> Shift signal to assigned frequency band</li>
+        <li><strong>Demodulators:</strong> Convert received signal back to original frequency</li>
+        <li><strong>Guard Bands:</strong> Frequency gaps between channels to prevent interference</li>
+    </ul>
+
+    <div class="specifications">
+        <strong>Technical Specifications:</strong>
+        <ul class="nested-list">
+            <li><strong>Channel Bandwidth:</strong> Fixed frequency range per channel</li>
+            <li><strong>Guard Band:</strong> 10-20% of channel bandwidth typically</li>
+            <li><strong>Total Bandwidth:</strong> Sum of all channel bandwidths plus guard bands</li>
+            <li><strong>Frequency Allocation:</strong> Non-overlapping frequency bands</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Characteristics:</div>
+    <ul class="protocol-list">
+        <li><strong>Analog Technique:</strong> Works with analog signals primarily</li>
+        <li><strong>Continuous Transmission:</strong> All channels transmit simultaneously</li>
+        <li><strong>Fixed Allocation:</strong> Each user gets dedicated frequency band</li>
+        <li><strong>Hardware Implementation:</strong> Uses analog components</li>
+    </ul>
+
+    <div class="subsection-title">Applications:</div>
+    <ul class="protocol-list">
+        <li><strong>Radio Broadcasting:</strong> AM/FM radio stations</li>
+        <li><strong>Television Broadcasting:</strong> Different TV channels on different frequencies</li>
+        <li><strong>Cable Television:</strong> Multiple channels over single coaxial cable</li>
+        <li><strong>Wireless Communication:</strong> Cellular networks using different frequency bands</li>
+        <li><strong>Satellite Communication:</strong> Multiple transponders on different frequencies</li>
+    </ul>
+
+    <div class="advantages">
+        <span class="advantages-title">Advantages:</span>
+        <ul class="nested-list">
+            <li><strong>Simple Implementation:</strong> Well-established technology</li>
+            <li><strong>No Timing Issues:</strong> No synchronization required between users</li>
+            <li><strong>Simultaneous Access:</strong> All users can transmit/receive simultaneously</li>
+            <li><strong>Suitable for Analog:</strong> Works well with analog signals</li>
+            <li><strong>Interference Isolation:</strong> Guard bands prevent inter-channel interference</li>
+        </ul>
+    </div>
+
+    <div class="disadvantages">
+        <span class="disadvantages-title">Disadvantages:</span>
+        <ul class="nested-list">
+            <li><strong>Bandwidth Wastage:</strong> Guard bands consume bandwidth without carrying data</li>
+            <li><strong>Inflexible:</strong> Difficulty in accommodating varying bandwidth requirements</li>
+            <li><strong>Intermodulation Distortion:</strong> Non-linear amplifiers cause signal mixing</li>
+            <li><strong>Limited Scalability:</strong> Fixed number of channels based on available bandwidth</li>
+            <li><strong>Hardware Complexity:</strong> Requires precise filters and oscillators</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">FDM Hierarchy:</div>
+    <ul class="protocol-list">
+        <li><strong>Group:</strong> 12 voice channels (60-108 kHz)</li>
+        <li><strong>Supergroup:</strong> 5 groups = 60 channels (312-552 kHz)</li>
+        <li><strong>Master Group:</strong> 10 supergroups = 600 channels</li>
+        <li><strong>Super Master Group:</strong> 6 master groups = 3600 channels</li>
+    </ul>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> FM radio stations - each station broadcasts on different frequency (95.5 FM, 98.3 FM, etc.), listeners tune to specific frequency to receive desired station
+    </div>
+
+    <h1 class="main-title">4. Time Division Multiplexing (TDM)</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition:</span> Digital multiplexing technique that combines multiple signals by assigning each a specific time slot
+    </div>
+
+    <div class="subsection-title">Types of TDM:</div>
+    
+    <div class="layer-section">
+        <div class="layer-title">A. Synchronous TDM (STDM):</div>
+        <ul class="nested-list">
+            <li><strong>Principle:</strong> Each input source gets fixed time slot regardless of data availability</li>
+            <li><strong>Time Slot Allocation:</strong> Round-robin fashion</li>
+            <li><strong>Frame Structure:</strong> Fixed-length frames with predetermined slots</li>
+        </ul>
+    </div>
+    
+    <div class="layer-section">
+        <div class="layer-title">B. Asynchronous TDM (ATDM/Statistical TDM):</div>
+        <ul class="nested-list">
+            <li><strong>Principle:</strong> Time slots allocated dynamically based on demand</li>
+            <li><strong>Efficiency:</strong> Better bandwidth utilization</li>
+            <li><strong>Complexity:</strong> Requires addressing and buffering</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Working Principle:</div>
+    <ul class="protocol-list">
+        <li><strong>Step 1:</strong> Input signals sampled at regular intervals</li>
+        <li><strong>Step 2:</strong> Samples organized into time slots within a frame</li>
+        <li><strong>Step 3:</strong> Frames transmitted sequentially over shared medium</li>
+        <li><strong>Step 4:</strong> Receiver uses timing information to separate individual signals</li>
+        <li><strong>Step 5:</strong> Original signals reconstructed from received samples</li>
+    </ul>
+
+    <div class="subsection-title">Key Components:</div>
+    <ul class="protocol-list">
+        <li><strong>Multiplexer:</strong> Combines input signals into time-divided frames</li>
+        <li><strong>Demultiplexer:</strong> Separates received frames back to individual signals</li>
+        <li><strong>Timing Circuits:</strong> Provide synchronization between sender and receiver</li>
+        <li><strong>Buffers:</strong> Store data temporarily during multiplexing/demultiplexing</li>
+    </ul>
+
+    <div class="subsection-title">Frame Structure:</div>
+    <ul class="protocol-list">
+        <li><strong>Time Slot:</strong> Fixed duration allocated to each channel</li>
+        <li><strong>Frame:</strong> Complete cycle containing slots for all channels</li>
+        <li><strong>Frame Time:</strong> Total time to transmit one complete frame</li>
+        <li><strong>Bit Rate:</strong> Frame length × Frame rate</li>
+    </ul>
+
+    <div class="specifications">
+        <strong>Technical Specifications:</strong>
+        <ul class="nested-list">
+            <li><strong>Sampling Rate:</strong> Based on Nyquist theorem (2 × highest frequency)</li>
+            <li><strong>Bit Rate Calculation:</strong> n × input bit rate (n = number of channels)</li>
+            <li><strong>Frame Duration:</strong> Typically 125 microseconds (8000 frames/second)</li>
+            <li><strong>Slot Duration:</strong> Frame duration / number of channels</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Applications:</div>
+    <ul class="protocol-list">
+        <li><strong>Digital Telephone Systems:</strong> T1 (24 channels), E1 (30 channels)</li>
+        <li><strong>ISDN (Integrated Services Digital Network):</strong> Voice and data integration</li>
+        <li><strong>Digital Microwave Systems:</strong> Point-to-point communications</li>
+        <li><strong>Satellite Communication:</strong> Multiple earth stations sharing satellite capacity</li>
+        <li><strong>Computer Networks:</strong> Multiple users sharing network bandwidth</li>
+    </ul>
+
+    <div class="advantages">
+        <span class="advantages-title">Advantages:</span>
+        <ul class="nested-list">
+            <li><strong>Efficient Bandwidth Usage:</strong> No guard bands required</li>
+            <li><strong>Digital Implementation:</strong> Compatible with digital systems</li>
+            <li><strong>Flexible:</strong> Can handle different types of data (voice, data, video)</li>
+            <li><strong>Cost-effective:</strong> Shared infrastructure reduces costs</li>
+            <li><strong>Noise Immunity:</strong> Digital signals less susceptible to noise</li>
+        </ul>
+    </div>
+
+    <div class="disadvantages">
+        <span class="disadvantages-title">Disadvantages:</span>
+        <ul class="nested-list">
+            <li><strong>Synchronization Required:</strong> Sender and receiver must be synchronized</li>
+            <li><strong>Slot Wastage:</strong> Empty slots in synchronous TDM waste bandwidth</li>
+            <li><strong>Propagation Delay:</strong> Affects real-time applications</li>
+            <li><strong>Buffer Requirements:</strong> Need memory for storing data</li>
+            <li><strong>Complexity:</strong> More complex than FDM implementation</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">TDM Hierarchy:</div>
+    <ul class="protocol-list">
+        <li><strong>DS-0:</strong> 64 kbps (single voice channel)</li>
+        <li><strong>DS-1 (T1):</strong> 24 DS-0 channels = 1.544 Mbps</li>
+        <li><strong>DS-2:</strong> 4 T1 lines = 6.312 Mbps</li>
+        <li><strong>DS-3 (T3):</strong> 28 T1 lines = 44.736 Mbps</li>
+        <li><strong>DS-4:</strong> 168 T1 lines = 274.176 Mbps</li>
+    </ul>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Digital phone system where 24 phone conversations are sampled 8000 times per second, and samples transmitted in rotating time slots over single digital line (T1 system)
+    </div>
+
+    <h1 class="main-title">5. Wave Division Multiplexing (WDM)</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition:</span> Optical multiplexing technique that combines multiple optical signals of different wavelengths (colors) over single optical fiber
+    </div>
+
+    <div class="subsection-title">Types of WDM:</div>
+    
+    <div class="layer-section">
+        <div class="layer-title">A. Coarse WDM (CWDM):</div>
+        <ul class="nested-list">
+            <li><strong>Channel Spacing:</strong> 20 nm between adjacent channels</li>
+            <li><strong>Number of Channels:</strong> Up to 18 channels</li>
+            <li><strong>Wavelength Range:</strong> 1270-1610 nm</li>
+            <li><strong>Distance:</strong> Up to 80 km</li>
+            <li><strong>Cost:</strong> Lower cost implementation</li>
+        </ul>
+    </div>
+    
+    <div class="layer-section">
+        <div class="layer-title">B. Dense WDM (DWDM):</div>
+        <ul class="nested-list">
+            <li><strong>Channel Spacing:</strong> 0.8 nm (100 GHz) or less</li>
+            <li><strong>Number of Channels:</strong> 40-160+ channels</li>
+            <li><strong>Wavelength Range:</strong> 1525-1565 nm (C-band), 1570-1610 nm (L-band)</li>
+            <li><strong>Distance:</strong> Up to 200+ km</li>
+            <li><strong>Cost:</strong> Higher cost, better performance</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Working Principle:</div>
+    <ul class="protocol-list">
+        <li><strong>Step 1:</strong> Multiple optical transmitters generate signals at different wavelengths</li>
+        <li><strong>Step 2:</strong> Optical multiplexer combines all wavelengths into single fiber</li>
+        <li><strong>Step 3:</strong> Combined optical signal transmitted through fiber optic cable</li>
+        <li><strong>Step 4:</strong> Optical amplifiers boost signal strength over long distances</li>
+        <li><strong>Step 5:</strong> Optical demultiplexer separates wavelengths at receiver end</li>
+        <li><strong>Step 6:</strong> Individual photodetectors convert each wavelength back to electrical signals</li>
+    </ul>
+
+    <div class="subsection-title">Key Components:</div>
+    <ul class="protocol-list">
+        <li><strong>Optical Transmitters:</strong> Lasers generating specific wavelengths</li>
+        <li><strong>Optical Multiplexer/Demultiplexer:</strong> Combine/separate different wavelengths</li>
+        <li><strong>Optical Amplifiers:</strong> EDFA (Erbium-Doped Fiber Amplifiers)</li>
+        <li><strong>Optical Filters:</strong> Select specific wavelengths</li>
+        <li><strong>Wavelength Converters:</strong> Change signal wavelength if needed</li>
+        <li><strong>Optical Add/Drop Multiplexers (OADM):</strong> Insert/extract specific wavelengths</li>
+    </ul>
+
+    <div class="specifications">
+        <strong>Technical Specifications:</strong>
+        <ul class="nested-list">
+            <li><strong>Wavelength Accuracy:</strong> ±0.1 nm for DWDM</li>
+            <li><strong>Channel Power:</strong> Typically -3 to +2 dBm</li>
+            <li><strong>Optical Signal-to-Noise Ratio:</strong> > 40 dB</li>
+            <li><strong>Bit Error Rate:</strong> < 10^-12</li>
+            <li><strong>Dispersion Compensation:</strong> Required for high-speed long-distance transmission</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Applications:</div>
+    <ul class="protocol-list">
+        <li><strong>Internet Backbone:</strong> High-capacity long-distance transmission</li>
+        <li><strong>Telecommunications:</strong> Multiple services over single fiber</li>
+        <li><strong>Cable Television:</strong> Video distribution networks</li>
+        <li><strong>Enterprise Networks:</strong> High-bandwidth campus connectivity</li>
+        <li><strong>Submarine Cables:</strong> Transoceanic communications</li>
+        <li><strong>Metropolitan Networks:</strong> City-wide optical networks</li>
+    </ul>
+
+    <div class="advantages">
+        <span class="advantages-title">Advantages:</span>
+        <ul class="nested-list">
+            <li><strong>Enormous Capacity:</strong> Terabits per second transmission</li>
+            <li><strong>Bandwidth Efficiency:</strong> Maximum utilization of fiber capacity</li>
+            <li><strong>Protocol Transparency:</strong> Independent of data format/speed</li>
+            <li><strong>Scalability:</strong> Easy to add/remove wavelengths</li>
+            <li><strong>Long Distance:</strong> Minimal signal degradation</li>
+            <li><strong>Cost-effective:</strong> Avoid laying new fiber cables</li>
+        </ul>
+    </div>
+
+    <div class="disadvantages">
+        <span class="disadvantages-title">Disadvantages:</span>
+        <ul class="nested-list">
+            <li><strong>High Initial Cost:</strong> Expensive equipment and installation</li>
+            <li><strong>Technical Complexity:</strong> Requires skilled technicians</li>
+            <li><strong>Wavelength Management:</strong> Precise wavelength control needed</li>
+            <li><strong>Nonlinear Effects:</strong> Signal distortion at high powers</li>
+            <li><strong>Component Costs:</strong> Optical components more expensive than electrical</li>
+            <li><strong>Maintenance Complexity:</strong> Specialized test equipment required</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">WDM Network Topologies:</div>
+    <ul class="protocol-list">
+        <li><strong>Point-to-Point:</strong> Direct connection between two locations</li>
+        <li><strong>Linear/Bus:</strong> Multiple nodes along single fiber path</li>
+        <li><strong>Ring:</strong> Fiber forms closed loop for redundancy</li>
+        <li><strong>Mesh:</strong> Multiple interconnected paths for reliability</li>
+    </ul>
+
+    <div class="subsection-title">Emerging Technologies:</div>
+    <ul class="protocol-list">
+        <li><strong>Ultra-Dense WDM:</strong> < 0.1 nm channel spacing</li>
+        <li><strong>Multi-Core Fiber:</strong> Multiple fiber cores in single cable</li>
+        <li><strong>Space Division Multiplexing:</strong> Using fiber modes/cores as separate channels</li>
+        <li><strong>Flexible Grid:</strong> Variable channel spacing based on requirements</li>
+    </ul>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Internet service providers using single fiber optic cable to carry hundreds of different wavelengths, each carrying 10-100 Gbps data streams, providing total capacity of multiple terabits per second for intercity communications
+    </div>
+
+    <h1 class="main-title">6. Comparison of Multiplexing Techniques</h1>
+
+    <table class="table">
+        <tr>
+            <th>Parameter</th>
+            <th>FDM</th>
+            <th>TDM</th>
+            <th>WDM</th>
+        </tr>
+        <tr>
+            <td><strong>Domain</strong></td>
+            <td>Frequency</td>
+            <td>Time</td>
+            <td>Wavelength</td>
+        </tr>
+        <tr>
+            <td><strong>Signal Type</strong></td>
+            <td>Analog</td>
+            <td>Digital</td>
+            <td>Optical</td>
+        </tr>
+        <tr>
+            <td><strong>Bandwidth Efficiency</strong></td>
+            <td>Low (guard bands)</td>
+            <td>High</td>
+            <td>Very High</td>
+        </tr>
+        <tr>
+            <td><strong>Implementation</strong></td>
+            <td>Analog hardware</td>
+            <td>Digital hardware</td>
+            <td>Optical components</td>
+        </tr>
+        <tr>
+            <td><strong>Synchronization</strong></td>
+            <td>Not required</td>
+            <td>Required</td>
+            <td>Not required</td>
+        </tr>
+        <tr>
+            <td><strong>Interference</strong></td>
+            <td>Possible</td>
+            <td>Minimal</td>
+            <td>Very low</td>
+        </tr>
+        <tr>
+            <td><strong>Capacity</strong></td>
+            <td>Limited</td>
+            <td>Medium</td>
+            <td>Very high</td>
+        </tr>
+        <tr>
+            <td><strong>Cost</strong></td>
+            <td>Low</td>
+            <td>Medium</td>
+            <td>High</td>
+        </tr>
+        <tr>
+            <td><strong>Applications</strong></td>
+            <td>Radio/TV</td>
+            <td>Telecom</td>
+            <td>Fiber networks</td>
+        </tr>
+    </table>
+
+    <div class="subsection-title">Selection Criteria:</div>
+    <ul class="protocol-list">
+        <li><strong>Signal Type:</strong> Analog signals → FDM, Digital signals → TDM, Optical signals → WDM</li>
+        <li><strong>Capacity Requirements:</strong> High capacity → WDM, Medium → TDM, Low → FDM</li>
+        <li><strong>Distance:</strong> Long distance → WDM, Medium → TDM, Short → FDM</li>
+        <li><strong>Cost Constraints:</strong> Low cost → FDM, Medium → TDM, High budget → WDM</li>
+        <li><strong>Technology Infrastructure:</strong> Existing analog → FDM, Digital → TDM, Optical → WDM</li>
+    </ul>
+
+    <h1 class="section-title">Spread Spectrum</h1>
+
+    <h1 class="main-title">1. Introduction to Spread Spectrum</h1>
+
+    <div class="content-block">
+        <ul class="characteristics-list">
+            <li><strong>Definition:</strong> Communication technique spreading signal over bandwidth much wider than minimum required</li>
+            <li><strong>Basic Principle:</strong> Original narrow-band signal spread across wide frequency spectrum using spreading code</li>
+            <li><strong>Purpose:</strong> Improve security, reduce interference, enable multiple access, enhance reliability</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Key Characteristics:</div>
+    <ul class="protocol-list">
+        <li><strong>Processing Gain (Gp):</strong> <span class="formula">Gp = Spread Bandwidth / Information Bandwidth</span></li>
+        <li><strong>Spreading Factor:</strong> Number of chips per data bit</li>
+        <li><strong>Code-based Security:</strong> Unauthorized users cannot decode without proper spreading code</li>
+        <li><strong>Anti-jamming:</strong> Resistance to intentional interference</li>
+    </ul>
+
+    <div class="subsection-title">Basic Process:</div>
+    <ul class="protocol-list">
+        <li><strong>Transmitter:</strong> Data signal × Spreading code = Spread signal</li>
+        <li><strong>Receiver:</strong> Spread signal × Same spreading code = Original data</li>
+        <li><strong>Synchronization Required:</strong> Both ends must use identical code timing</li>
+    </ul>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> GPS satellites - each transmits on same frequency with unique spreading code, receiver distinguishes between satellites
+    </div>
+
+    <h1 class="main-title">2. Direct Sequence Spread Spectrum (DSSS)</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition:</span> Data signal directly multiplied with high-rate pseudo-random sequence
+    </div>
+
+    <div class="subsection-title">Working Principle:</div>
+    <ul class="protocol-list">
+        <li><strong>Spreading:</strong> <span class="formula">d(t) × c(t) = s(t)</span> where d(t)=data, c(t)=code, s(t)=spread signal</li>
+        <li><strong>Each data bit represented by multiple chips</strong></li>
+        <li><strong>Chip rate >> Data rate</strong></li>
+    </ul>
+
+    <div class="subsection-title">Key Features:</div>
+    <ul class="protocol-list">
+        <li><strong>Processing Gain:</strong> Proportional to spreading factor</li>
+        <li><strong>Bandwidth:</strong> Approximately equal to chip rate</li>
+        <li><strong>PN Sequences:</strong> m-sequences, Gold codes, Walsh codes</li>
+        <li><strong>Continuous Spreading:</strong> All data bits use same technique</li>
+    </ul>
+
+    <div class="subsection-title">Applications:</div>
+    <ul class="protocol-list">
+        <li><strong>GPS Navigation:</strong> Each satellite uses unique PRN code</li>
+        <li><strong>CDMA Cellular:</strong> IS-95, CDMA2000 standards</li>
+        <li><strong>WiFi 802.11b:</strong> 11-chip Barker sequence</li>
+        <li><strong>Military Communications:</strong> Secure tactical radios</li>
+    </ul>
+
+    <div class="advantages">
+        <span class="advantages-title">Advantages:</span>
+        <ul class="nested-list">
+            <li>Simple digital implementation</li>
+            <li>Good processing gain and interference rejection</li>
+            <li>Flexible data rates</li>
+        </ul>
+    </div>
+
+    <div class="disadvantages">
+        <span class="disadvantages-title">Disadvantages:</span>
+        <ul class="nested-list">
+            <li>Near-far problem in multiple access</li>
+            <li>Requires precise power control</li>
+            <li>Limited simultaneous users</li>
+        </ul>
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> CDMA cellular system where each user's voice spread using unique code, allowing multiple conversations on same frequency simultaneously
+    </div>
+
+    <h1 class="main-title">3. Frequency Hopping Spread Spectrum (FHSS)</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition:</span> Carrier frequency changes rapidly according to pseudo-random sequence
+    </div>
+
+    <div class="subsection-title">Working Principle:</div>
+    <ul class="protocol-list">
+        <li><strong>Frequency Set:</strong> Available frequencies divided into channels</li>
+        <li><strong>Hopping Pattern:</strong> Pseudo-random sequence determines frequency changes</li>
+        <li><strong>Dwell Time:</strong> Duration spent on each frequency</li>
+        <li><strong>Processing Gain:</strong> Total Bandwidth / Instantaneous Bandwidth</li>
+    </ul>
+
+    <div class="subsection-title">Types:</div>
+    <ul class="protocol-list">
+        <li><strong>Fast Frequency Hopping:</strong> Multiple hops per data symbol</li>
+        <li><strong>Slow Frequency Hopping:</strong> Multiple data symbols per hop</li>
+    </ul>
+
+    <div class="subsection-title">Key Parameters:</div>
+    <ul class="protocol-list">
+        <li><strong>Hop Rate:</strong> Number of frequency changes per second</li>
+        <li><strong>Hopping Bandwidth:</strong> Total frequency range used</li>
+        <li><strong>Hop Duration:</strong> Time spent on each frequency</li>
+    </ul>
+
+    <div class="subsection-title">Applications:</div>
+    <ul class="protocol-list">
+        <li><strong>Bluetooth:</strong> 79 frequency channels, 1600 hops/second</li>
+        <li><strong>WiFi 802.11 (original):</strong> 79 hop frequencies in 2.4 GHz band</li>
+        <li><strong>Military Radios:</strong> Secure tactical communications</li>
+        <li><strong>Cordless Phones:</strong> DECT systems</li>
+    </ul>
+
+    <div class="advantages">
+        <span class="advantages-title">Advantages:</span>
+        <ul class="nested-list">
+            <li>Interference avoidance - hops away from jammed frequencies</li>
+            <li>Multiple access with different hop patterns</li>
+            <li>Near-far resistance better than DSSS</li>
+            <li>Graceful degradation under partial jamming</li>
+        </ul>
+    </div>
+
+    <div class="disadvantages">
+        <span class="disadvantages-title">Disadvantages:</span>
+        <ul class="nested-list">
+            <li>Complex synchronization requirements</li>
+            <li>Hop time overhead during frequency transitions</li>
+            <li>Lower processing gain than DSSS</li>
+            <li>Regulatory coordination needed</li>
+        </ul>
+    </div>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Bluetooth devices - each device pair uses different hopping pattern, avoiding interference when multiple Bluetooth connections operate simultaneously
+    </div>
+
+    <h1 class="main-title">4. Code Division Multiple Access (CDMA)</h1>
+
+    <div class="content-block">
+        <span class="definition">Definition:</span> Multiple access technique using spread spectrum where users distinguished by unique codes
+    </div>
+
+    <div class="subsection-title">CDMA Principles:</div>
+    <ul class="protocol-list">
+        <li><strong>Code Orthogonality:</strong> Different users assigned orthogonal/quasi-orthogonal codes</li>
+        <li><strong>Same Frequency:</strong> All users transmit simultaneously on same frequency</li>
+        <li><strong>Code Correlation:</strong> Receiver correlates with desired user's code</li>
+        <li><strong>Interference Suppression:</strong> Other users appear as noise</li>
+    </ul>
+
+    <div class="subsection-title">Code Types:</div>
+    <ul class="protocol-list">
+        <li><strong>Walsh Codes:</strong> Orthogonal codes for synchronous systems</li>
+        <li><strong>PN Codes:</strong> Long codes for user ID, short codes for cell ID</li>
+        <li><strong>Gold Codes:</strong> Good cross-correlation properties for cellular</li>
+    </ul>
+
+    <div class="subsection-title">CDMA Process:</div>
+    <ul class="protocol-list">
+        <li><strong>Encoding:</strong> User data × Unique spreading code</li>
+        <li><strong>Transmission:</strong> All users transmit simultaneously</li>
+        <li><strong>Reception:</strong> Received signal × Same spreading code</li>
+        <li><strong>Decoding:</strong> Correlation extracts desired signal</li>
+    </ul>
+
+    <div class="subsection-title">Key Features:</div>
+    <ul class="protocol-list">
+        <li><strong>Soft Capacity:</strong> Gradual degradation with more users</li>
+        <li><strong>Power Control:</strong> Critical for maintaining capacity and performance</li>
+        <li><strong>Soft Handoff:</strong> Seamless handover between cells</li>
+        <li><strong>Variable Data Rates:</strong> Adaptive rate control</li>
+    </ul>
+
+    <div class="subsection-title">Applications:</div>
+    <ul class="protocol-list">
+        <li><strong>IS-95 (cdmaOne):</strong> 2G CDMA cellular standard</li>
+        <li><strong>CDMA2000:</strong> 3G evolution of IS-95</li>
+        <li><strong>WCDMA/UMTS:</strong> 3G wideband CDMA standard</li>
+        <li><strong>GPS System:</strong> Each satellite uses unique PRN code</li>
+    </ul>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> 3G cellular network where hundreds of users share same frequency, distinguished by unique spreading codes, with base station separating individual conversations
+    </div>
+
+    <h1 class="main-title">5. Spread Spectrum Applications & Performance</h1>
+
+    <div class="subsection-title">Major Applications:</div>
+
+    <div class="content-block">
+        <strong>Wireless Communications:</strong>
+        <ul class="nested-list">
+            <li><strong>WiFi:</strong> DSSS in 802.11b with Barker sequences</li>
+            <li><strong>Bluetooth:</strong> FHSS with frequency hopping</li>
+            <li><strong>Cellular:</strong> CDMA, WCDMA, and LTE advanced techniques</li>
+            <li><strong>Cordless Phones:</strong> FHSS for interference avoidance</li>
+        </ul>
+    </div>
+
+    <div class="content-block">
+        <strong>Navigation Systems:</strong>
+        <ul class="nested-list">
+            <li><strong>GPS:</strong> DSSS with Gold codes for satellite identification</li>
+            <li><strong>GLONASS, Galileo, BeiDou:</strong> Various spread spectrum implementations</li>
+        </ul>
+    </div>
+
+    <div class="content-block">
+        <strong>Military/Security:</strong>
+        <ul class="nested-list">
+            <li><strong>Tactical Radios:</strong> Secure communications with anti-jamming</li>
+            <li><strong>Radar Systems:</strong> Low probability of intercept</li>
+            <li><strong>Electronic Warfare:</strong> Covert communications</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Performance Benefits:</div>
+
+    <div class="content-block">
+        <strong>Security Advantages:</strong>
+        <ul class="nested-list">
+            <li><strong>Encryption-like Effect:</strong> Spreading code provides first-level security</li>
+            <li><strong>Low Probability of Intercept:</strong> Signal appears as noise</li>
+            <li><strong>Anti-jamming:</strong> Natural resistance to interference</li>
+            <li><strong>Covert Operation:</strong> Difficult to detect transmission</li>
+        </ul>
+    </div>
+
+    <div class="content-block">
+        <strong>Technical Benefits:</strong>
+        <ul class="nested-list">
+            <li><strong>Interference Rejection:</strong> Narrowband interference suppressed by processing gain</li>
+            <li><strong>Multipath Resistance:</strong> Processing gain combats fading</li>
+            <li><strong>Multiple Access:</strong> Spectrum sharing among many users</li>
+            <li><strong>Graceful Degradation:</strong> Performance degrades gradually</li>
+        </ul>
+    </div>
+
+    <div class="content-block">
+        <strong>Economic Benefits:</strong>
+        <ul class="nested-list">
+            <li><strong>Spectrum Efficiency:</strong> Reuse of same frequencies</li>
+            <li><strong>Flexible Deployment:</strong> Easier network planning</li>
+            <li><strong>Reduced Infrastructure:</strong> Fewer base stations needed</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Performance Analysis:</div>
+
+    <div class="content-block">
+        <strong>Signal-to-Noise Ratio:</strong>
+        <ul class="nested-list">
+            <li><strong>Processing Gain Effect:</strong> Output SNR = Input SNR × Processing Gain</li>
+            <li><strong>Interference Suppression:</strong> Narrowband interference reduced by Gp</li>
+            <li><strong>Multiple Access Noise:</strong> Other users contribute to noise floor</li>
+        </ul>
+    </div>
+
+    <div class="content-block">
+        <strong>Capacity Considerations:</strong>
+        <ul class="nested-list">
+            <li><strong>CDMA Capacity ≈ Processing Gain / (Eb/N0 required)</strong></li>
+            <li><strong>Voice Activity Factor:</strong> ~40% increases effective capacity</li>
+            <li><strong>Power Control:</strong> Essential for near-far problem mitigation</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Design Trade-offs:</div>
+    <ul class="protocol-list">
+        <li><strong>Processing Gain vs Data Rate:</strong> Higher Gp = Lower data rate (fixed chip rate)</li>
+        <li><strong>Bandwidth vs Performance:</strong> Wider bandwidth = Better performance but higher cost</li>
+        <li><strong>Complexity vs Implementation Cost:</strong> Advanced features increase complexity</li>
+    </ul>
+
+    <div class="subsection-title">Synchronization Requirements:</div>
+
+    <div class="content-block">
+        <strong>Code Synchronization:</strong>
+        <ul class="nested-list">
+            <li><strong>Acquisition:</strong> Initial alignment of spreading codes</li>
+            <li><strong>Tracking:</strong> Maintaining code synchronization</li>
+            <li><strong>Search Time:</strong> Trade-off between acquisition time and complexity</li>
+        </ul>
+    </div>
+
+    <div class="content-block">
+        <strong>Timing Considerations:</strong>
+        <ul class="nested-list">
+            <li><strong>Chip Timing:</strong> Precise alignment required for despreading</li>
+            <li><strong>Symbol Timing:</strong> Data symbol boundary detection</li>
+            <li><strong>Carrier Synchronization:</strong> Frequency and phase alignment</li>
+        </ul>
+    </div>
+
+    <h1 class="main-title">6. Advanced Concepts & Future Trends</h1>
+
+    <div class="subsection-title">Emerging Technologies:</div>
+
+    <div class="content-block">
+        <strong>Ultra-Wideband (UWB):</strong>
+        <ul class="nested-list">
+            <li><strong>Definition:</strong> Bandwidth > 500 MHz or fractional bandwidth > 20%</li>
+            <li><strong>Time Hopping:</strong> Pseudo-random pulse positioning</li>
+            <li><strong>Applications:</strong> Short-range high-data-rate communications</li>
+        </ul>
+    </div>
+
+    <div class="content-block">
+        <strong>Multi-Carrier Techniques:</strong>
+        <ul class="nested-list">
+            <li><strong>MC-CDMA:</strong> OFDM combined with CDMA</li>
+            <li><strong>Applications:</strong> 4G LTE and 5G systems use advanced spreading</li>
+        </ul>
+    </div>
+
+    <div class="content-block">
+        <strong>Cognitive Radio:</strong>
+        <ul class="nested-list">
+            <li><strong>Dynamic Spectrum Access:</strong> Opportunistic use of spectrum</li>
+            <li><strong>Spread Spectrum Overlay:</strong> Primary and secondary user coexistence</li>
+        </ul>
+    </div>
+
+    <div class="content-block">
+        <strong>IoT Applications:</strong>
+        <ul class="nested-list">
+            <li><strong>LoRa Technology:</strong> Long-range spread spectrum for IoT devices</li>
+            <li><strong>Low-Power Implementation:</strong> Energy-efficient spreading for sensors</li>
+            <li><strong>Massive IoT:</strong> Connecting billions of devices</li>
+        </ul>
+    </div>
+
+    <div class="subsection-title">Comparison Summary:</div>
+
+    <table class="table">
+        <tr>
+            <th>Parameter</th>
+            <th>DSSS</th>
+            <th>FHSS</th>
+            <th>Applications</th>
+        </tr>
+        <tr>
+            <td><strong>Spreading Domain</strong></td>
+            <td>Code</td>
+            <td>Frequency</td>
+            <td>Various</td>
+        </tr>
+        <tr>
+            <td><strong>Processing Gain</strong></td>
+            <td>High</td>
+            <td>Medium</td>
+            <td>Security/Capacity</td>
+        </tr>
+        <tr>
+            <td><strong>Implementation</strong></td>
+            <td>Simple</td>
+            <td>Complex</td>
+            <td>Cost consideration</td>
+        </tr>
+        <tr>
+            <td><strong>Near-Far Problem</strong></td>
+            <td>Severe</td>
+            <td>Better</td>
+            <td>Power control need</td>
+        </tr>
+        <tr>
+            <td><strong>Synchronization</strong></td>
+            <td>Code timing</td>
+            <td>Frequency timing</td>
+            <td>Complexity</td>
+        </tr>
+        <tr>
+            <td><strong>Jamming Resistance</strong></td>
+            <td>Good</td>
+            <td>Excellent</td>
+            <td>Military use</td>
+        </tr>
+        <tr>
+            <td><strong>Multiple Access</strong></td>
+            <td>CDMA</td>
+            <td>FH-CDMA</td>
+            <td>User capacity</td>
+        </tr>
+        <tr>
+            <td><strong>Bandwidth Efficiency</strong></td>
+            <td>Medium</td>
+            <td>Low</td>
+            <td>Spectrum usage</td>
+        </tr>
+    </table>
+
+    <div class="subsection-title">Selection Criteria:</div>
+    <ul class="protocol-list">
+        <li><strong>Security Requirements:</strong> Both DSSS and FHSS provide good security</li>
+        <li><strong>Multiple Access Need:</strong> DSSS better for many simultaneous users</li>
+        <li><strong>Jamming Environment:</strong> FHSS superior for anti-jamming</li>
+        <li><strong>Implementation Cost:</strong> DSSS generally simpler and cheaper</li>
+        <li><strong>Regulatory Issues:</strong> FHSS may have fewer restrictions in some bands</li>
+    </ul>
+
+    <div class="real-life-example">
+        <span class="real-life-title">Real-life Example:</span> Modern smartphone uses multiple spread spectrum techniques - GPS (DSSS), WiFi (DSSS), Bluetooth (FHSS), and 4G/5G (advanced OFDMA with spreading elements) - all operating simultaneously without mutual interference due to different spreading codes and frequency bands
+    </div>
+
+    <div class="end-marker">THE END</div>
+</body>
+</html>

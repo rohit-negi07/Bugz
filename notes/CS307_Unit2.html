@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Detection and Error Correction - Complete Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .main-title {
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 30px;
+            color: #000;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .subsection-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .subheading {
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .definition {
+            font-weight: bold;
+            color: #000;
+        }
+
+        .algorithm {
+            background-color: #f5f5f5;
+            border-left: 4px solid #007acc;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        .timing-diagram {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre;
+        }
+
+        .formula {
+            background-color: #f0f8ff;
+            border: 1px solid #b0c4de;
+            padding: 10px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #fff;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #333;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .comparison-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .example {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .example strong {
+            color: #856404;
+        }
+
+        .step-list {
+            background-color: #e8f4f8;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .advantages {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .disadvantages {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .frame-format {
+            background-color: #f8f9fa;
+            border: 2px solid #6c757d;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .performance-metrics {
+            background-color: #fff;
+            border: 1px solid #007acc;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .navigation {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            max-width: 250px;
+            z-index: 1000;
+        }
+
+        .nav-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #495057;
+        }
+
+        .nav-link {
+            display: block;
+            color: #007acc;
+            text-decoration: none;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .navigation {
+                position: static;
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .main-title {
+                font-size: 2em;
+            }
+            
+            .section-title {
+                font-size: 1.5em;
+            }
+        }
+
+        .highlight {
+            background-color: #ffeb3b;
+            padding: 2px 4px;
+        }
+
+        .code-block {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="navigation">
+        <div class="nav-title">Quick Navigation</div>
+        <a href="#error-fundamentals" class="nav-link">Error Control Fundamentals</a>
+        <a href="#block-coding" class="nav-link">Block Coding</a>
+        <a href="#hamming-distance" class="nav-link">Hamming Distance</a>
+        <a href="#crc" class="nav-link">CRC</a>
+        <a href="#advanced-concepts" class="nav-link">Advanced Concepts</a>
+        <a href="#noisy-noiseless" class="nav-link">Noisy/Noiseless Protocols</a>
+        <a href="#flow-control" class="nav-link">Flow & Error Control</a>
+        <a href="#random-access" class="nav-link">Random Access</a>
+        <a href="#hdlc-ppp" class="nav-link">HDLC & PPP</a>
+    </div>
+
+    <h1 class="main-title">Error Detection and Error Correction</h1>
+
+    <section id="error-fundamentals">
+        <h2 class="section-title">1. Fundamentals of Error Control</h2>
+        
+        <div class="subheading">Definition:</div>
+        <p>Techniques to detect and correct errors occurring during data transmission or storage</p>
+        
+        <div class="subheading">Purpose:</div>
+        <p>Ensure data integrity and reliability in communication systems</p>
+        
+        <div class="subheading">Error Sources:</div>
+        <ul>
+            <li>Thermal noise</li>
+            <li>Interference</li>
+            <li>Distortion</li>
+            <li>Attenuation</li>
+            <li>Crosstalk</li>
+        </ul>
+
+        <h3 class="subsection-title">Types of Errors</h3>
+        <ul>
+            <li><span class="definition">Single Bit Error:</span> Only one bit changed (0→1 or 1→0)</li>
+            <li><span class="definition">Burst Error:</span> Multiple consecutive bits corrupted</li>
+            <li><span class="definition">Random Errors:</span> Bits corrupted randomly throughout data</li>
+            <li><span class="definition">Multiple Errors:</span> Several non-consecutive bits affected</li>
+        </ul>
+
+        <h3 class="subsection-title">Error Control Methods</h3>
+        <ul>
+            <li><span class="definition">Error Detection:</span> Identify presence of errors (requires retransmission)</li>
+            <li><span class="definition">Error Correction (FEC):</span> Detect and fix errors automatically</li>
+            <li><span class="definition">Hybrid ARQ:</span> Combination of detection and correction with retransmission</li>
+        </ul>
+
+        <h3 class="subsection-title">Key Concepts</h3>
+        <ul>
+            <li><span class="definition">Redundancy:</span> Extra bits added to enable error detection/correction</li>
+            <li><span class="definition">Code Word:</span> Original data + redundant bits</li>
+            <li><span class="definition">Code Rate:</span> R = k/n (k=data bits, n=total bits)</li>
+            <li><span class="definition">Overhead:</span> Percentage of redundant bits = (n-k)/n × 100%</li>
+        </ul>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> ATM transactions use error detection - if card data is corrupted, system detects error and requests card re-insertion rather than processing incorrect transaction
+        </div>
+    </section>
+
+    <section id="block-coding">
+        <h2 class="section-title">2. Block Coding Fundamentals</h2>
+        
+        <div class="subheading">Definition:</div>
+        <p>Error control technique that processes data in fixed-size blocks</p>
+        
+        <div class="subheading">Structure:</div>
+        <p>Each block contains k data bits + (n-k) redundant bits = n total bits</p>
+        
+        <div class="subheading">Notation:</div>
+        <p>(n,k) block code where n=code word length, k=data length</p>
+
+        <h3 class="subsection-title">Block Code Characteristics</h3>
+        <ul>
+            <li><span class="definition">Systematic Codes:</span> Data bits appear unchanged in code word</li>
+            <li><span class="definition">Linear Codes:</span> Sum of any two code words is also a valid code word</li>
+            <li><span class="definition">Group Property:</span> Code words form a mathematical group under addition</li>
+            <li><span class="definition">Minimum Distance:</span> Key parameter determining error detection/correction capability</li>
+        </ul>
+
+        <h3 class="subsection-title">Block Coding Process</h3>
+        <div class="step-list">
+            <ol>
+                <li><span class="definition">Encoding:</span> Add redundant bits using mathematical rules</li>
+                <li><span class="definition">Transmission:</span> Send n-bit code word through channel</li>
+                <li><span class="definition">Reception:</span> Receive possibly corrupted n-bit word</li>
+                <li><span class="definition">Decoding:</span> Check redundant bits to detect/correct errors</li>
+                <li><span class="definition">Data Extraction:</span> Remove redundant bits to get original data</li>
+            </ol>
+        </div>
+
+        <h3 class="subsection-title">Types of Block Codes</h3>
+        <ul>
+            <li><span class="definition">Parity Check Codes:</span> Simple single parity bit</li>
+            <li><span class="definition">Hamming Codes:</span> Single error correction with minimum redundancy</li>
+            <li><span class="definition">BCH Codes:</span> Multiple error correction capability</li>
+            <li><span class="definition">Reed-Solomon Codes:</span> Symbol-based codes for burst errors</li>
+            <li><span class="definition">Cyclic Codes:</span> Subset with special algebraic properties</li>
+        </ul>
+
+        <h3 class="subsection-title">Block Code Matrix Representation</h3>
+        <ul>
+            <li><span class="definition">Generator Matrix (G):</span> k×n matrix for encoding: c = dG</li>
+            <li><span class="definition">Parity Check Matrix (H):</span> (n-k)×n matrix for syndrome calculation</li>
+            <li><span class="definition">Relationship:</span> GH^T = 0 (G and H are orthogonal)</li>
+            <li><span class="definition">Standard Form:</span> G = [I_k | P] where I_k is identity matrix</li>
+        </ul>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> CD audio uses Reed-Solomon block codes - each block contains 24 data bytes + 8 redundant bytes, allowing correction of scratches affecting multiple consecutive bits
+        </div>
+    </section>
+
+    <section id="hamming-distance">
+        <h2 class="section-title">3. Hamming Distance</h2>
+        
+        <div class="subheading">Definition:</div>
+        <p>Number of bit positions in which two code words differ</p>
+        
+        <div class="subheading">Calculation:</div>
+        <p>XOR two code words and count number of 1s in result</p>
+        
+        <div class="subheading">Notation:</div>
+        <p>d(x,y) = Hamming distance between code words x and y</p>
+
+        <h3 class="subsection-title">Properties of Hamming Distance</h3>
+        <ul>
+            <li><span class="definition">Non-negative:</span> d(x,y) ≥ 0, equals 0 only if x = y</li>
+            <li><span class="definition">Symmetric:</span> d(x,y) = d(y,x)</li>
+            <li><span class="definition">Triangle Inequality:</span> d(x,z) ≤ d(x,y) + d(y,z)</li>
+            <li><span class="definition">Metric Properties:</span> Forms a mathematical metric space</li>
+        </ul>
+
+        <h3 class="subsection-title">Minimum Distance (d_min)</h3>
+        <ul>
+            <li><span class="definition">Definition:</span> Smallest Hamming distance between any two distinct code words</li>
+            <li><span class="definition">Significance:</span> Determines error detection and correction capability of code</li>
+            <li><span class="definition">Calculation:</span> Find minimum d(c_i, c_j) for all pairs of valid code words</li>
+            <li><span class="definition">Design Parameter:</span> Fundamental specification for code performance</li>
+        </ul>
+
+        <h3 class="subsection-title">Error Detection Capability</h3>
+        <div class="formula">
+            Rule: Code can detect up to t errors if d_min ≥ t + 1<br>
+            Maximum Detectable Errors: t = d_min - 1
+        </div>
+
+        <h3 class="subsection-title">Error Correction Capability</h3>
+        <div class="formula">
+            Rule: Code can correct up to t errors if d_min ≥ 2t + 1<br>
+            Maximum Correctable Errors: t = ⌊(d_min - 1)/2⌋
+        </div>
+
+        <h3 class="subsection-title">Examples</h3>
+        <ul>
+            <li><span class="definition">Single Parity Code:</span> d_min = 2, can detect 1 error</li>
+            <li><span class="definition">Hamming (7,4):</span> d_min = 3, can correct 1 error or detect 2 errors</li>
+            <li><span class="definition">Extended Hamming (8,4):</span> d_min = 4, can correct 1 and detect 2 errors</li>
+        </ul>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> ISBN-13 book codes have minimum distance 3, allowing detection of any single digit error or transposition of two adjacent digits, ensuring accurate book identification in libraries and bookstores
+        </div>
+    </section>
+
+    <section id="crc">
+        <h2 class="section-title">4. Cyclic Redundancy Check (CRC)</h2>
+        
+        <div class="subheading">Definition:</div>
+        <p>Error detection method based on polynomial arithmetic in finite fields</p>
+        
+        <div class="subheading">Principle:</div>
+        <p>Data treated as polynomial, divided by generator polynomial, remainder becomes CRC</p>
+
+        <h3 class="subsection-title">Mathematical Foundation</h3>
+        <ul>
+            <li><span class="definition">Data Polynomial:</span> D(x) with coefficients as data bits</li>
+            <li><span class="definition">Generator Polynomial:</span> G(x) of degree r, predetermined</li>
+            <li><span class="definition">CRC Calculation:</span> R(x) = remainder of [x^r × D(x)] ÷ G(x)</li>
+            <li><span class="definition">Transmitted Polynomial:</span> T(x) = x^r × D(x) + R(x)</li>
+        </ul>
+
+        <h3 class="subsection-title">CRC Encoding Process</h3>
+        <div class="step-list">
+            <ol>
+                <li>Append r zeros to data bits (r = degree of G(x))</li>
+                <li>Divide augmented data by generator polynomial</li>
+                <li>Perform division using binary arithmetic (XOR for subtraction)</li>
+                <li>Remainder becomes r-bit CRC</li>
+                <li>Replace zeros with CRC to form transmitted word</li>
+            </ol>
+        </div>
+
+        <h3 class="subsection-title">Common CRC Standards</h3>
+        <ul>
+            <li><span class="definition">CRC-8:</span> G(x) = x^8 + x^2 + x + 1, 8-bit CRC</li>
+            <li><span class="definition">CRC-16:</span> G(x) = x^16 + x^15 + x^2 + 1, 16-bit CRC</li>
+            <li><span class="definition">CRC-32:</span> G(x) = x^32 + x^26 + x^23 + ... + 1, IEEE 802.3 standard</li>
+        </ul>
+
+        <h3 class="subsection-title">Error Detection Properties</h3>
+        <div class="advantages">
+            <ul>
+                <li><span class="definition">All Single Errors:</span> Detected if G(x) has more than one term</li>
+                <li><span class="definition">All Double Errors:</span> Detected if G(x) doesn't divide (x^k + 1)</li>
+                <li><span class="definition">Odd Number of Errors:</span> Detected if (x + 1) is factor of G(x)</li>
+                <li><span class="definition">Burst Errors:</span> All bursts of length ≤ r bits detected</li>
+            </ul>
+        </div>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> Ethernet frame transmission - each frame includes 32-bit CRC calculated from frame contents; if network cable has electromagnetic interference causing burst errors, receiving device detects corruption via CRC mismatch and discards frame, triggering retransmission
+        </div>
+    </section>
+
+    <section id="advanced-concepts">
+        <h2 class="section-title">5. Advanced Block Coding Concepts</h2>
+
+        <h3 class="subsection-title">Hamming Codes Detailed</h3>
+        
+        <h4 class="subheading">Construction Method</h4>
+        <ul>
+            <li><span class="definition">Parity Bit Positions:</span> Powers of 2 (1, 2, 4, 8, 16, ...)</li>
+            <li><span class="definition">Data Bit Positions:</span> All other positions</li>
+            <li><span class="definition">Coverage Rule:</span> Parity bit at position 2^i covers all positions with bit i = 1</li>
+        </ul>
+
+        <h4 class="subheading">Hamming (7,4) Code Example</h4>
+        <div class="frame-format">
+            Position: 1  2  3  4  5  6  7<br>
+            Bit:     P1 P2 D1 P4 D2 D3 D4<br><br>
+            P1: Covers positions 1,3,5,7<br>
+            P2: Covers positions 2,3,6,7<br>
+            P4: Covers positions 4,5,6,7
+        </div>
+
+        <h3 class="subsection-title">Reed-Solomon Codes</h3>
+        
+        <h4 class="subheading">Symbol-Based Operation</h4>
+        <ul>
+            <li><span class="definition">Symbol Size:</span> Typically 8 bits (one byte)</li>
+            <li><span class="definition">Finite Field:</span> Operations in GF(2^m)</li>
+            <li><span class="definition">Capability:</span> Correct up to (n-k)/2 symbol errors</li>
+        </ul>
+
+        <h4 class="subheading">Applications</h4>
+        <ul>
+            <li>Compact Discs: RS(32,28) corrects 4-byte errors</li>
+            <li>DVDs: Concatenated Reed-Solomon codes</li>
+            <li>QR Codes: Built-in Reed-Solomon error correction</li>
+            <li>Satellite Communication: Deep space missions</li>
+        </ul>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> Modern SSDs use multiple layers of error correction - BCH codes for basic error correction, LDPC codes for advanced correction, and wear leveling algorithms to prevent error accumulation
+        </div>
+    </section>
+
+    <section id="comparison">
+        <h2 class="section-title">6. Comparison and Selection Criteria</h2>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Parity</th>
+                    <th>Hamming</th>
+                    <th>CRC</th>
+                    <th>Reed-Solomon</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Error Detection</strong></td>
+                    <td>Single bit</td>
+                    <td>2 errors</td>
+                    <td>Excellent</td>
+                    <td>Excellent</td>
+                </tr>
+                <tr>
+                    <td><strong>Error Correction</strong></td>
+                    <td>None</td>
+                    <td>1 error</td>
+                    <td>None</td>
+                    <td>Multiple symbols</td>
+                </tr>
+                <tr>
+                    <td><strong>Redundancy</strong></td>
+                    <td>1 bit</td>
+                    <td>log₂n bits</td>
+                    <td>8-32 bits</td>
+                    <td>Variable</td>
+                </tr>
+                <tr>
+                    <td><strong>Complexity</strong></td>
+                    <td>Very Low</td>
+                    <td>Low</td>
+                    <td>Medium</td>
+                    <td>High</td>
+                </tr>
+                <tr>
+                    <td><strong>Applications</strong></td>
+                    <td>Memory</td>
+                    <td>Memory/Comm</td>
+                    <td>Networks</td>
+                    <td>Storage/Comm</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="subsection-title">Selection Guidelines</h3>
+        <ul>
+            <li><span class="definition">Simple Detection:</span> Use parity for low-cost applications</li>
+            <li><span class="definition">Single Error Correction:</span> Hamming codes for memory systems</li>
+            <li><span class="definition">High Detection Rate:</span> CRC for network protocols</li>
+            <li><span class="definition">Burst/Multiple Errors:</span> Reed-Solomon for storage systems</li>
+        </ul>
+    </section>
+
+    <section id="noisy-noiseless">
+        <h2 class="section-title">Noisy and Noiseless Protocols</h2>
+
+        <h3 class="subsection-title">1. Introduction to Channel Types</h3>
+        
+        <div class="subheading">Channel Classification:</div>
+        <ul>
+            <li><span class="definition">Noiseless Channel:</span> Ideal channel where no errors occur during transmission</li>
+            <li><span class="definition">Noisy Channel:</span> Real-world channel where errors can occur due to interference, noise, distortion</li>
+        </ul>
+
+        <h3 class="subsection-title">2. Noiseless Channel Protocols</h3>
+
+        <h4 class="subheading">Protocol 1: Simplest Protocol</h4>
+        <div class="algorithm">
+Sender Algorithm:
+while (data_available) {
+    frame = get_data_from_network_layer();
+    send_frame(frame);
+}
+
+Receiver Algorithm:
+while (true) {
+    frame = receive_frame();
+    extract_data(frame);
+    deliver_to_network_layer(data);
+}
+        </div>
+
+        <h4 class="subheading">Protocol 2: Stop-and-Wait</h4>
+        <div class="performance-metrics">
+            <strong>Efficiency:</strong> η = 1 / (1 + 2a) where a = propagation_time / transmission_time
+        </div>
+
+        <h4 class="subheading">Protocol 3: Sliding Window</h4>
+        <div class="performance-metrics">
+            <strong>Efficiency:</strong> η = min(1, W/(1+2a)) where W = window size
+        </div>
+
+        <h3 class="subsection-title">3. Noisy Channel Protocols</h3>
+
+        <h4 class="subheading">Stop-and-Wait ARQ</h4>
+        <div class="timing-diagram">
+Sender          Channel         Receiver
+  |                               |
+  |-Frame 0--------------------->|
+  |                               |--Process Frame
+  |<----------ACK 0---------------|
+  |                               |
+  |-Frame 1--------------------->|
+  |                               |--Process Frame
+  |<----------ACK 1---------------|
+        </div>
+
+        <h4 class="subheading">Go-Back-N ARQ</h4>
+        <div class="advantages">
+            <strong>Advantages:</strong>
+            <ul>
+                <li>High efficiency with good channel utilization</li>
+                <li>Simple receiver implementation</li>
+                <li>In-order delivery of frames</li>
+            </ul>
+        </div>
+
+        <div class="disadvantages">
+            <strong>Disadvantages:</strong>
+            <ul>
+                <li>Bandwidth waste from retransmitting correct frames</li>
+                <li>Large retransmission overhead on errors</li>
+                <li>Critical timeout selection</li>
+            </ul>
+        </div>
+
+        <h4 class="subheading">Selective Repeat ARQ</h4>
+        <div class="performance-metrics">
+            <strong>Performance:</strong> η ≈ (1-P) where P = frame error probability<br>
+            <strong>Optimal Performance:</strong> Best among all ARQ protocols
+        </div>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> Modern internet downloads - if one data packet is lost during web page download, only that specific packet is retransmitted while other packets continue processing
+        </div>
+    </section>
+
+    <section id="flow-control">
+        <h2 class="section-title">Flow Control and Error Control Protocols</h2>
+
+        <h3 class="subsection-title">1. Stop and Wait Protocol</h3>
+        
+        <div class="subheading">Operation:</div>
+        <p>Send frame → Wait for ACK → Send next frame</p>
+
+        <div class="frame-format">
+            Frame Format:<br>
+            Data Frame: Sequence number (0 or 1) + Data + Error detection bits<br>
+            ACK Frame: ACK number (0 or 1) + Control information
+        </div>
+
+        <h3 class="subsection-title">2. Go-Back-N ARQ Protocol</h3>
+
+        <div class="subheading">Window Size Constraint:</div>
+        <div class="formula">
+            Maximum Window: N ≤ 2^m - 1 where m = sequence number bits
+        </div>
+
+        <h3 class="subsection-title">3. Selective Repeat ARQ Protocol</h3>
+
+        <div class="subheading">Buffer Management:</div>
+        <ul>
+            <li>Sender buffers: Keep copy of all unacknowledged frames</li>
+            <li>Receiver buffers: Store out-of-order frames temporarily</li>
+            <li>Memory requirements: Higher than Go-Back-N</li>
+        </ul>
+
+        <h3 class="subsection-title">4. Sliding Window Protocol</h3>
+
+        <div class="subheading">Window Components:</div>
+        <ul>
+            <li>Already ACKed frames (left of window)</li>
+            <li>Sent but not ACKed frames (inside window)</li>
+            <li>Not yet sent frames (right of window)</li>
+        </ul>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> Airport baggage handling - conveyor belt can hold N bags simultaneously; as bags reach destination and are removed (ACKed), new bags can be added
+        </div>
+
+        <h3 class="subsection-title">5. Piggybacking</h3>
+
+        <div class="subheading">Definition:</div>
+        <p>Data transmission technique where acknowledgments (ACKs) are combined with data frames traveling in the opposite direction</p>
+
+        <div class="advantages">
+            <strong>Advantages:</strong>
+            <ul>
+                <li>Reduced frame overhead (up to 50% reduction)</li>
+                <li>Bandwidth optimization</li>
+                <li>Lower latency</li>
+                <li>Resource conservation</li>
+            </ul>
+        </div>
+
+        <div class="disadvantages">
+            <strong>Disadvantages:</strong>
+            <ul>
+                <li>Delay in acknowledgments if no outgoing data</li>
+                <li>Timeout issues and variable ACK timing</li>
+                <li>More complex implementation</li>
+                <li>Ineffective for unidirectional traffic</li>
+            </ul>
+        </div>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> WhatsApp message delivery - when you receive a message and immediately reply, your response confirms you received the original message without sending separate "delivered" notification
+        </div>
+    </section>
+
+    <section id="random-access">
+        <h2 class="section-title">Random Access & Multiple Access Protocols</h2>
+
+        <h3 class="subsection-title">1. Introduction to Random Access</h3>
+        
+        <div class="subheading">Definition:</div>
+        <p>Random Access protocols are contention-based medium access control (MAC) protocols where multiple stations compete for shared communication medium without centralized control</p>
+
+        <div class="subheading">Key Characteristics:</div>
+        <ul>
+            <li>No predetermined transmission schedule</li>
+            <li>Stations transmit spontaneously when data available</li>
+            <li>Collision detection and resolution mechanisms required</li>
+            <li>Distributed control - no central coordinator</li>
+        </ul>
+
+        <h3 class="subsection-title">2. Pure ALOHA Protocol</h3>
+
+        <div class="subheading">Working Mechanism:</div>
+        <p>Allows stations to transmit frames immediately when data becomes available, without checking channel status</p>
+
+        <div class="step-list">
+            <strong>Operational Steps:</strong>
+            <ol>
+                <li>Station generates frame for transmission</li>
+                <li>Transmits frame immediately on shared medium</li>
+                <li>Listens for acknowledgment from receiver</li>
+                <li>If ACK received within timeout - transmission successful</li>
+                <li>If no ACK or collision detected - waits random time and retransmits</li>
+            </ol>
+        </div>
+
+        <div class="performance-metrics">
+            <strong>Performance Analysis:</strong><br>
+            Maximum Throughput: 18.4% of channel capacity<br>
+            Mathematical Formula: S = G × e^(-2G)<br>
+            Optimal Load: G = 0.5 for maximum throughput<br>
+            Vulnerable Period: 2T (where T = frame transmission time)
+        </div>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> Early satellite communication systems like ALOHANET in Hawaii (1970s) where remote terminals transmitted to central hub without coordination
+        </div>
+
+        <h3 class="subsection-title">3. Slotted ALOHA Protocol</h3>
+
+        <div class="subheading">Fundamental Concept:</div>
+        <p>Synchronizes all stations to transmit only at beginning of discrete time slots, reducing collision probability</p>
+
+        <div class="performance-metrics">
+            <strong>Performance Improvements:</strong><br>
+            Maximum Throughput: 36.8% (double that of Pure ALOHA)<br>
+            Mathematical Formula: S = G × e^(-G)<br>
+            Optimal Load: G = 1.0 for maximum throughput<br>
+            Vulnerable Period: Reduced from 2T to T
+        </div>
+
+        <div class="advantages">
+            <strong>Advantages Over Pure ALOHA:</strong>
+            <ul>
+                <li>Doubled maximum throughput (36.8% vs 18.4%)</li>
+                <li>Reduced collision probability</li>
+                <li>Better performance under moderate load</li>
+                <li>Collisions occur only at slot boundaries</li>
+            </ul>
+        </div>
+
+        <h3 class="subsection-title">4. CSMA/CD (Carrier Sense Multiple Access with Collision Detection)</h3>
+
+        <div class="subheading">Fundamental Principle:</div>
+        <p>Implements "listen before talk" and "listen while talk" strategies</p>
+
+        <div class="step-list">
+            <strong>Three-Phase Operation:</strong>
+            <ol>
+                <li><span class="definition">Carrier Sensing:</span> Check if medium is idle before transmission</li>
+                <li><span class="definition">Transmission:</span> Transmit while continuously monitoring medium</li>
+                <li><span class="definition">Collision Detection:</span> Stop transmission when collision detected</li>
+            </ol>
+        </div>
+
+        <div class="subheading">Persistence Strategies:</div>
+        <ul>
+            <li><span class="definition">1-Persistent:</span> Continuously sense medium, transmit immediately when idle</li>
+            <li><span class="definition">Non-Persistent:</span> Wait random time before rechecking busy medium</li>
+            <li><span class="definition">p-Persistent:</span> Transmit with probability p when medium becomes idle</li>
+        </ul>
+
+        <div class="algorithm">
+Binary Exponential Backoff Algorithm:
+- After i-th collision, wait random time from {0, 1, 2, ..., 2^i - 1} slot times
+- Maximum backoff window limited to prevent excessive delays
+- Provides fair access under varying load conditions
+        </div>
+
+        <div class="performance-metrics">
+            <strong>Performance Characteristics:</strong><br>
+            Throughput: Up to 90% under optimal conditions<br>
+            Collision Detection Time: 2τ (round-trip propagation delay)<br>
+            Efficiency: η = 1/(1 + 6.44 × a) where a = τ/T
+        </div>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> Traditional Ethernet networks where computers listen for traffic before transmitting and immediately detect collisions through electrical signal monitoring
+        </div>
+
+        <h3 class="subsection-title">5. CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance)</h3>
+
+        <div class="subheading">Why Collision Avoidance:</div>
+        <p>Wireless networks cannot easily detect collisions during transmission due to signal attenuation and hidden terminal problems</p>
+
+        <div class="step-list">
+            <strong>Core Mechanisms:</strong>
+            <ol>
+                <li><span class="definition">DCF (Distributed Coordination Function):</span> Uses DIFS waiting period and random backoff</li>
+                <li><span class="definition">RTS/CTS:</span> Request-to-Send/Clear-to-Send handshake mechanism</li>
+                <li><span class="definition">NAV:</span> Network Allocation Vector for virtual carrier sensing</li>
+            </ol>
+        </div>
+
+        <div class="step-list">
+            <strong>Detailed Operation Sequence:</strong>
+            <ol>
+                <li>Medium Sensing: Check physical and virtual carrier status</li>
+                <li>Backoff Procedure: Random delay if medium busy</li>
+                <li>RTS Transmission: Send RTS frame for medium reservation</li>
+                <li>CTS Reception: Wait for CTS response from receiver</li>
+                <li>Data Transmission: Send actual data frame</li>
+                <li>ACK Reception: Receive acknowledgment</li>
+            </ol>
+        </div>
+
+        <div class="subheading">Hidden Terminal Problem Solution:</div>
+        <ul>
+            <li><span class="definition">Problem:</span> Stations can't hear each other but both can hear access point</li>
+            <li><span class="definition">Solution:</span> RTS/CTS handshake ensures collision avoidance</li>
+            <li><span class="definition">NAV Setting:</span> All stations set NAV based on CTS duration</li>
+        </ul>
+
+        <div class="performance-metrics">
+            <strong>Performance:</strong><br>
+            Efficiency: 70-80% due to collision avoidance overhead<br>
+            Higher delay due to backoff procedures and RTS/CTS
+        </div>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> Modern WiFi networks where laptops, smartphones, and IoT devices compete for wireless medium access using carrier sensing and random backoff
+        </div>
+
+        <h3 class="subsection-title">6. Comparative Analysis</h3>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Protocol</th>
+                    <th>Max Throughput</th>
+                    <th>Delay Characteristics</th>
+                    <th>Application Domains</th>
+                    <th>Scalability</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Pure ALOHA</strong></td>
+                    <td>18.4%</td>
+                    <td>Low under light load, exponential under heavy load</td>
+                    <td>Satellite communications, IoT sensors</td>
+                    <td>Poor</td>
+                </tr>
+                <tr>
+                    <td><strong>Slotted ALOHA</strong></td>
+                    <td>36.8%</td>
+                    <td>Low under light load, exponential under heavy load</td>
+                    <td>Satellite communications, IoT sensors</td>
+                    <td>Poor</td>
+                </tr>
+                <tr>
+                    <td><strong>CSMA/CD</strong></td>
+                    <td>90%+</td>
+                    <td>Moderate with quick collision resolution</td>
+                    <td>Legacy wired Ethernet (obsolete)</td>
+                    <td>Limited by collision domain</td>
+                </tr>
+                <tr>
+                    <td><strong>CSMA/CA</strong></td>
+                    <td>70-80%</td>
+                    <td>Higher due to backoff and RTS/CTS overhead</td>
+                    <td>Wireless networks (WiFi, Zigbee)</td>
+                    <td>Better through spatial reuse</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="hdlc-ppp">
+        <h2 class="section-title">High Level Data Link Control (HDLC) & Point-to-Point Protocol (PPP)</h2>
+
+        <h3 class="subsection-title">1. HDLC Introduction</h3>
+        
+        <div class="subheading">Definition and Purpose:</div>
+        <p>HDLC is a bit-oriented data link layer protocol developed by ISO for reliable data transmission over point-to-point and multipoint communication links</p>
+
+        <div class="subheading">Key Characteristics:</div>
+        <ul>
+            <li><span class="definition">Bit-oriented Protocol:</span> Works at bit level rather than character level</li>
+            <li><span class="definition">Synchronous Transmission:</span> Requires synchronized clocks</li>
+            <li><span class="definition">Full-Duplex Communication:</span> Simultaneous bidirectional data transmission</li>
+            <li><span class="definition">Error Detection & Correction:</span> Built-in mechanisms for reliability</li>
+            <li><span class="definition">Transparency:</span> Can transmit any bit pattern</li>
+        </ul>
+
+        <h3 class="subsection-title">2. HDLC Frame Structure</h3>
+
+        <div class="frame-format">
+            Standard HDLC Frame Format:<br>
+            | Flag | Address | Control | Information | FCS | Flag |<br>
+            |  8   |    8    |    8    |   Variable  | 16  |  8   |
+        </div>
+
+        <div class="subheading">Detailed Field Analysis:</div>
+        <ul>
+            <li><span class="definition">Flag Field (01111110):</span> Frame delimitation and synchronization</li>
+            <li><span class="definition">Address Field:</span> Identifies secondary station in multipoint configuration</li>
+            <li><span class="definition">Control Field:</span> Frame type identification and sequence numbers</li>
+            <li><span class="definition">Information Field:</span> Contains user data or network layer information</li>
+            <li><span class="definition">FCS:</span> CRC for error detection</li>
+        </ul>
+
+        <h3 class="subsection-title">3. HDLC Frame Types</h3>
+
+        <h4 class="subheading">Information Frames (I-frames):</h4>
+        <ul>
+            <li><span class="definition">Purpose:</span> Carry user data and acknowledgments</li>
+            <li><span class="definition">Control Format:</span> 0 | N(S) | P/F | N(R) |</li>
+            <li><span class="definition">Piggybacking:</span> Combines data transmission with acknowledgment</li>
+        </ul>
+
+        <h4 class="subheading">Supervisory Frames (S-frames):</h4>
+        <ul>
+            <li><span class="definition">RR (Receive Ready):</span> Positive acknowledgment</li>
+            <li><span class="definition">RNR (Receive Not Ready):</span> Flow control</li>
+            <li><span class="definition">REJ (Reject):</span> Requests retransmission from N(R)</li>
+            <li><span class="definition">SREJ (Selective Reject):</span> Requests specific frame retransmission</li>
+        </ul>
+
+        <h4 class="subheading">Unnumbered Frames (U-frames):</h4>
+        <ul>
+            <li><span class="definition">SABM:</span> Set Asynchronous Balanced Mode</li>
+            <li><span class="definition">UA:</span> Unnumbered Acknowledgment</li>
+            <li><span class="definition">DISC:</span> Disconnect</li>
+            <li><span class="definition">FRMR:</span> Frame Reject</li>
+        </ul>
+
+        <h3 class="subsection-title">4. HDLC Operational Modes</h3>
+
+        <ul>
+            <li><span class="definition">Normal Response Mode (NRM):</span> Primary-Secondary configuration</li>
+            <li><span class="definition">Asynchronous Response Mode (ARM):</span> Enhanced secondary capabilities</li>
+            <li><span class="definition">Asynchronous Balanced Mode (ABM):</span> Peer-to-peer communication</li>
+        </ul>
+
+        <div class="example">
+            <strong>Real-life Example:</strong> Banking ATM networks use HDLC-based protocols where I-frames carry transaction data, S-frames manage flow control, and U-frames establish secure connections
+        </div>
+
+        <h3 class="subsection-title">5. Point-to-Point Protocol (PPP) Introduction</h3>
+
+        <div class="subheading">Definition and Evolution:</div>
+        <p>PPP is a data link layer protocol designed to carry multiple network layer protocols over point-to-point links</p>
+
+        <div class="subheading">Key Improvements over SLIP:</div>
+        <ul>
+            <li><span class="definition">Multi-protocol Support:</span> Can carry IP, IPX, AppleTalk simultaneously</li>
+            <li><span class="definition">Error Detection:</span> Built-in error checking mechanisms</li>
+            <li><span class="definition">Authentication:</span> Support for PAP and CHAP</li>
+            <li><span class="definition">Dynamic Configuration:</span> Automatic IP address assignment</li>
+        </ul>
+
+        <h3 class="subsection-title">6. PPP Frame Format</h3>
+
+        <div class="frame-format">
+            PPP Frame Structure:<br>
+            | Flag | Address | Control | Protocol | Information | FCS | Flag |<br>
+            |  8   |    8    |    8    |    16    |   Variable  | 16  |  8   |
+        </div>
+
+        <div class="subheading">Protocol Field Values:</div>
+        <ul>
+            <li><span class="definition">0021:</span> IP (Internet Protocol)</li>
+            <li><span class="definition">C021:</span> LCP (Link Control Protocol)</li>
+            <li><span class="definition">8021:</span> IPCP (IP Control Protocol)</li>
+            <li><span class="definition">C023:</span> PAP (Password Authentication Protocol)</li>
+            <li><span class="definition">C223:</span> CHAP (Challenge Handshake Authentication Protocol)</li>
+        </ul>
+
+        <h3 class="subsection-title">7. PPP Authentication Protocols</h3>
+
+        <h4 class="subheading">Password Authentication Protocol (PAP):</h4>
+        <div class="disadvantages">
+            <ul>
+                <li>Simple username/password sent in clear text</li>
+                <li>Two-way handshake mechanism</li>
+                <li>Low security - vulnerable to eavesdropping</li>
+                <li>Used in legacy and low-security environments</li>
+            </ul>
+        </div>
+
+        <h4 class="subheading">Challenge Handshake Authentication Protocol (CHAP):</h4>
+        <div class="advantages">
+            <ul>
+                <li>Three-way handshake with challenge-response</li>
+                <li>Encrypted response - password never sent in clear</li>
+                <li>Periodic re-authentication for continuous security</li>
+                <li>Replay protection through random challenges</li>
+            </ul>
+        </div>
+
+        <div class="step-list">
+            <strong>CHAP Operation Process:</strong>
+            <ol>
+                <li>Challenge Generation: Server sends random challenge string</li>
+                <li>Response Calculation: Client computes MD5 hash</li>
+                <li>Response Transmission: Client sends username and hash</li>
+                <li>Server Verification: Server computes expected hash</li>
+                <li>Authentication Result: Success or failure notification</li>
+            </ol>
+        </div>
+
+        <h3 class="subsection-title">8. PPP Connection Establishment</h3>
+
+        <div class="step-list">
+            <strong>Four-Phase Process:</strong>
+            <ol>
+                <li><span class="definition">Link Establishment (LCP):</span> Configure data link parameters</li>
+                <li><span class="definition">Authentication (Optional):</span> Verify user identity with PAP/CHAP</li>
+                <li><span class="definition">Network Configuration (NCP):</span> Configure network layer protocols</li>
+                <li><span class="definition">Data Transfer:</span> Normal packet transmission phase</li>
+            </ol>
+        </div>
+
+        <h3 class="subsection-title">9. Comparative Analysis: HDLC vs PPP</h3>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Aspect</th>
+                    <th>HDLC</th>
+                    <th>PPP</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Protocol Support</strong></td>
+                    <td>Single protocol, typically proprietary</td>
+                    <td>Multi-protocol support (IP, IPX, AppleTalk)</td>
+                </tr>
+                <tr>
+                    <td><strong>Authentication</strong></td>
+                    <td>No built-in authentication</td>
+                    <td>Integrated PAP and CHAP authentication</td>
+                </tr>
+                <tr>
+                    <td><strong>Configuration</strong></td>
+                    <td>Static configuration required</td>
+                    <td>Dynamic configuration through LCP and NCPs</td>
+                </tr>
+                <tr>
+                    <td><strong>Complexity</strong></td>
+                    <td>Simpler protocol with basic data transfer</td>
+                    <td>More complex with multiple phases and protocols</td>
+                </tr>
+                <tr>
+                    <td><strong>Modern Usage</strong></td>
+                    <td>Declining use, mainly legacy systems</td>
+                    <td>Still widely used in DSL, VPN, mobile data</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="example">
+            <strong>Real-life Application Example:</strong> Modern DSL internet connections use PPP over ATM (PPPoA) or PPP over Ethernet (PPPoE) where users authenticate with ISP using CHAP, receive dynamic IP addresses through IPCP, and can run multiple network protocols simultaneously
+        </div>
+    </section>
+
+    <footer style="margin-top: 50px; padding: 20px; background-color: #f8f9fa; border-top: 1px solid #dee2e6; text-align: center;">
+        <p><strong>Data Link Layer-Error Detection and Error Correction</strong></p>
+        <p>Comprehensive coverage of Data Link Layer protocols, error control mechanisms, and network communication fundamentals.</p>
+        <p><em>This document covers all major concepts from basic error detection to advanced protocols like HDLC and PPP.</em></p>
+    </footer>
+
+</body>
+</html>
